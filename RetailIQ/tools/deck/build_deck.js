@@ -110,7 +110,7 @@ s.addText("UK online retailer · 1 Dec 2009 – 9 Dec 2011 · 1.07 million invoi
 s.addText([{ text: "Manaf Abbas", options: { bold: true, breakLine: true } }, { text: "SRH University · Big Data and Business Intelligence (BST-CS4BD-08)" }],
   { x: 0.8, y: 5.2, w: 9, h: 0.9, fontSize: 18, color: HEX.white, margin: 0, isTextBox: true });
 s.addText("Verified build " + D.output_version + " · github.com/Manaf7775/RetailIQ-BigData-BI", { x: 0.8, y: 6.6, w: 9.5, h: 0.35, fontSize: 12, color: HEX.mist, margin: 0, isTextBox: true });
-notes(s, `Good morning. I'm Manaf Abbas. RetailIQ answers a question every online shop manager has: where does our money actually come from, and when we give money back, why? To answer it, I turned about a million raw sales lines into numbers a manager can trust. The one idea I want you to take away: an answer is only as good as the data behind it, and in this project, checking the data properly changed the answer.`);
+notes(s, `Good morning. I'm Manaf Abbas. My project is RetailIQ, and it answers one business question for a UK online retailer: which markets and months bring in the most net booked value, and where should the manager investigate credits, the money that is given back? To answer it, I turned about a million raw sales lines into numbers a manager can trust. The one idea I want you to take away: an answer is only as good as the data behind it, and in this project, checking the data properly changed the answer.`);
 
 // ---------- 2 Answer first ----------
 s = pres.addSlide({ masterName: "RIQ_CONTENT" });
