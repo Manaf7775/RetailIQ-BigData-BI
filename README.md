@@ -56,7 +56,7 @@ The build verifies the source hashes, rebuilds every layer, runs an independent 
 
 ## Verification
 
-35 automated tests pass (5 of them upload to and read back from a local S3 emulator); two clean builds and a repeat run produce identical outputs; missing or changed sources and a wrong currency direction stop the run safely; an independent DuckDB check matches every market-month to within €0.0000001; 15 real-browser dashboard checks pass. Evidence: [`RetailIQ/docs/09_TEST_EVIDENCE.md`](RetailIQ/docs/09_TEST_EVIDENCE.md). Verified on Linux (Python 3.13); the Windows script, the Power BI kit and an upload to a real AWS account have not yet been validated.
+35 automated tests pass (5 of them upload to and read back from a local S3 emulator); two clean builds and a repeat run produce identical outputs; missing or changed sources and a wrong currency direction stop the run safely; an independent DuckDB check matches every market-month to within €0.0000001; 15 real-browser dashboard checks pass. Evidence: [`RetailIQ/docs/09_TEST_EVIDENCE.md`](RetailIQ/docs/09_TEST_EVIDENCE.md). Verified on Linux (Python 3.13); the Gold layer is deployed to a private, encrypted S3 bucket in AWS Frankfurt and verified against the local build ([`RetailIQ/reports/cloud/s3_verification_aws_2026-12-17.json`](RetailIQ/reports/cloud/s3_verification_aws_2026-12-17.json)). The Windows script and the Power BI kit have not yet been validated.
 
 ## Data, attribution and AI use
 

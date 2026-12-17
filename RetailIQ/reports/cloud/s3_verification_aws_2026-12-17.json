@@ -1,0 +1,21 @@
+{
+  "bucket": "retailiq-datalake-datalakebucket-zfnrap6tlqqw",
+  "base_key": "retailiq/00c586d7649e",
+  "output_version": "00c586d7649e6e6b3b38dbeb61f04c5526062f0f40bda34b3188b7336d64b448",
+  "objects_checked": 6,
+  "kpis_from_s3": {
+    "gross_eur": 23747490.671981208,
+    "credit_eur": 1702224.0079464158,
+    "net_eur": 22045266.664034024,
+    "positive_invoices": 40077,
+    "rows": 1044842
+  },
+  "kpis_local": {
+    "gross_eur": 23747490.671979047,
+    "credit_eur": 1702224.0079464172,
+    "net_eur": 22045266.66403263,
+    "positive_invoices": 40077
+  },
+  "problems": [],
+  "passed": true
+}

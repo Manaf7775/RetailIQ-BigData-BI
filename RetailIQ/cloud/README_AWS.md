@@ -1,6 +1,15 @@
 # RetailIQ cloud storage on AWS S3
 
-**Status (17 Dec 2026):** the bucket template passes `cfn-lint`, and the upload-and-verify script passes 5 tests against a local S3 emulator (moto). It has **not yet been run against a real AWS account**; that needs your own account and credentials (steps below). Evidence: `reports/cloud/s3_emulator_run.txt`, `reports/cloud/s3_verification_emulator.json`, `tests/test_cloud_s3.py`.
+**Status (17 Dec 2026): deployed and verified on AWS.** The bucket was created from `retailiq_s3_bucket.yaml` (stack `retailiq-datalake`, region `eu-central-1`), and Gold build `00c586d7649e` was uploaded with `s3_sync.py` from AWS CloudShell. The script's own report, downloaded from CloudShell unchanged, is `reports/cloud/s3_verification_aws_2026-12-17.json`: 6 objects checked, no problems, and the KPIs recomputed from the S3 copy equal the local build (net €22,045,266.66, 40,077 positive invoices). Before that, the template passed `cfn-lint` and the script passed 5 tests against a local S3 emulator (`tests/test_cloud_s3.py`, `reports/cloud/s3_emulator_run.txt`).
+
+**Route used on 17 Dec 2026 (no access keys needed):** create the stack (step 2 below), open **CloudShell** in the console, upload a zip of the Gold files (without `dim_customer`), then run:
+```bash
+cd ~ && git clone -q https://github.com/Manaf7775/RetailIQ-BigData-BI.git && cd RetailIQ-BigData-BI/RetailIQ && mkdir -p data/gold && unzip -oq ~/retailiq_gold_cloud.zip -d data/gold
+python3 -m pip install -q boto3 pyarrow duckdb
+B=$(aws cloudformation describe-stacks --stack-name retailiq-datalake --region eu-central-1 --query "Stacks[0].Outputs[?OutputKey=='BucketName'].OutputValue" --output text)
+python3 cloud/s3_sync.py --bucket "$B" --region eu-central-1
+```
+That run used the account owner's CloudShell session. For scheduled runs, use the route below with a dedicated IAM user or role that has only the template's `PipelineUploadPolicy`.
 
 ## What it adds to the architecture
 

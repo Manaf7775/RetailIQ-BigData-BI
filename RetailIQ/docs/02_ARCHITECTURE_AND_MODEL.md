@@ -30,7 +30,7 @@ flowchart LR
   F --> P[Power BI kit - not validated]
   C --> X[Independent DuckDB check]
   X -. compares .-> M
-  F --> S[(AWS S3 bucket: private, encrypted,<br/>versioned - tested on S3 emulator)]
+  F --> S[(AWS S3 bucket: private, encrypted,<br/>versioned - eu-central-1, verified)]
   M --> S
   F -.-> L[[Proposed: Delta/Iceberg table format]]
   H -.-> K[[Proposed: scheduled cloud run]]
@@ -42,7 +42,7 @@ Solid arrows = built and run in this project. Dotted boxes = proposed extensions
 
 **Storage choices.** Parquet with zstd compression gives column pruning (the Spark plan reads 4 of 15 fact columns) and small files (Gold fact 12 MB vs a 45.6 MB workbook). The data are not partitioned: at one million rows, partitioning by month would create dozens of small files (the small-files problem) for no scan benefit. Plain Parquet has no ACID transactions, time travel or concurrent writers; a table format such as Delta Lake or Iceberg would add them if several jobs wrote at once.
 
-**Cloud storage (AWS S3).** `cloud/s3_sync.py` publishes each verified Gold build to `s3://<bucket>/retailiq/<build-id>/gold/` with a manifest of SHA-256 hashes, then downloads every object again, checks hashes and encryption, and recomputes the KPIs from the cloud copy (they must equal the local results within €0.01). The bucket comes from a CloudFormation template (`cloud/retailiq_s3_bucket.yaml`): all public access blocked, AES-256 encryption at rest, HTTPS-only policy, versioning, and a least-privilege upload policy. Only Gold goes to the cloud by default, without `dim_customer` and without the `customer_key` column. Status: tested against a local S3 emulator (moto) and linted; running it against a real AWS account needs the owner's credentials (`cloud/README_AWS.md`).
+**Cloud storage (AWS S3).** `cloud/s3_sync.py` publishes each verified Gold build to `s3://<bucket>/retailiq/<build-id>/gold/` with a manifest of SHA-256 hashes, then downloads every object again, checks hashes and encryption, and recomputes the KPIs from the cloud copy (they must equal the local results within €0.01). The bucket comes from a CloudFormation template (`cloud/retailiq_s3_bucket.yaml`): all public access blocked, AES-256 encryption at rest, HTTPS-only policy, versioning, and a least-privilege upload policy. Only Gold goes to the cloud by default, without `dim_customer` and without the `customer_key` column. Status: deployed on 17 Dec 2026 to a bucket in `eu-central-1` (Frankfurt) and verified; the KPIs recomputed from the S3 copy equal the local build (net €22,045,266.66; `reports/cloud/s3_verification_aws_2026-12-17.json`). The upload ran from AWS CloudShell under the account owner's session; scheduled runs should use the template's least-privilege policy.
 
 ## Star schema
 

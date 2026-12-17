@@ -66,7 +66,7 @@ If you have the private archive, `.\restore_bronze.ps1 -From "<original handoff>
 
 ## Cloud storage (AWS S3)
 
-`cloud/README_AWS.md` creates a private, encrypted S3 bucket from `cloud/retailiq_s3_bucket.yaml` and publishes the verified Gold build with `python cloud\s3_sync.py --bucket <name> --region eu-central-1`. The script re-downloads everything and checks hashes and KPIs. Tested here against a local S3 emulator only.
+`cloud/README_AWS.md` creates a private, encrypted S3 bucket from `cloud/retailiq_s3_bucket.yaml` and publishes the verified Gold build with `python cloud\s3_sync.py --bucket <name> --region eu-central-1`. The script re-downloads everything and checks hashes and KPIs. Deployed and verified on AWS (eu-central-1) on 17 Dec 2026: `reports/cloud/s3_verification_aws_2026-12-17.json`.
 
 ## Data and privacy
 
