@@ -1,0 +1,126 @@
+{
+  "started_utc": "2026-12-17T07:11:34+00:00",
+  "python": "3.13.18",
+  "clean_build_1": {
+    "args": [
+      "--clean",
+      "--skip-dashboard"
+    ],
+    "exit_code": 0,
+    "stdout_tail": "9e6e6b\nIndependent check PASSED: net 22,045,266.66 EUR; max group diff 3.40e-08 EUR; FX disagreements 0\nReconciliation PASSED {'results.json': 'match', 'gold_mart_market_month': 'match', 'dashboard_payload': 'not built', 'powerbi_expected_values': 'not built', 'slides_and_notes': 'not built'} superseded hits: 0\n\nRetailIQ build OK\n  rows: raw 1,067,371 = accepted 1,044,842 + quarantined 6 + overlap excluded 22,523\n  net EUR 22,045,266.66 | gross 23,747,490.67 | credit 1,702,224.01 | credit share 7.17% | positive invoices 40,077\n  output version 00c586d7649e6e6b  (reports/pipeline/results.json)\n",
+    "stderr_tail": ""
+  },
+  "clean_build_2": {
+    "args": [
+      "--clean",
+      "--skip-dashboard"
+    ],
+    "exit_code": 0,
+    "stdout_tail": "9e6e6b\nIndependent check PASSED: net 22,045,266.66 EUR; max group diff 3.40e-08 EUR; FX disagreements 0\nReconciliation PASSED {'results.json': 'match', 'gold_mart_market_month': 'match', 'dashboard_payload': 'not built', 'powerbi_expected_values': 'not built', 'slides_and_notes': 'not built'} superseded hits: 0\n\nRetailIQ build OK\n  rows: raw 1,067,371 = accepted 1,044,842 + quarantined 6 + overlap excluded 22,523\n  net EUR 22,045,266.66 | gross 23,747,490.67 | credit 1,702,224.01 | credit share 7.17% | positive invoices 40,077\n  output version 00c586d7649e6e6b  (reports/pipeline/results.json)\n",
+    "stderr_tail": ""
+  },
+  "repeat_run_without_cleanup": {
+    "args": [
+      "--skip-dashboard"
+    ],
+    "exit_code": 0,
+    "stdout_tail": "9e6e6b\nIndependent check PASSED: net 22,045,266.66 EUR; max group diff 3.40e-08 EUR; FX disagreements 0\nReconciliation PASSED {'results.json': 'match', 'gold_mart_market_month': 'match', 'dashboard_payload': 'not built', 'powerbi_expected_values': 'not built', 'slides_and_notes': 'not built'} superseded hits: 0\n\nRetailIQ build OK\n  rows: raw 1,067,371 = accepted 1,044,842 + quarantined 6 + overlap excluded 22,523\n  net EUR 22,045,266.66 | gross 23,747,490.67 | credit 1,702,224.01 | credit share 7.17% | positive invoices 40,077\n  output version 00c586d7649e6e6b  (reports/pipeline/results.json)\n",
+    "stderr_tail": ""
+  },
+  "comparison": {
+    "clean_builds_identical": true,
+    "tables_differing_between_clean_builds": [],
+    "repeat_run_identical": true,
+    "tables_differing_after_repeat": [],
+    "output_version": "00c586d7649e6e6b3b38dbeb61f04c5526062f0f40bda34b3188b7336d64b448",
+    "tables": {
+      "data/gold/dim_country.parquet": {
+        "rows": 43,
+        "sha256": "7c40e4bf08dc78e45867413bff067fbb71daa62a6b1f93739af856a85c78a783"
+      },
+      "data/gold/dim_customer.parquet": {
+        "rows": 5943,
+        "sha256": "55db5b446a84385638deafd08bca9570f6697d3175618e6c25dc9b26185e4adc"
+      },
+      "data/gold/dim_date.parquet": {
+        "rows": 739,
+        "sha256": "ebac667a8878ae25db7692c4d36d581e687f415b463d52d61ec4c68afac16fcd"
+      },
+      "data/gold/dim_product.parquet": {
+        "rows": 5303,
+        "sha256": "673a9dd2534658ad6c1051bfca636f630f161131d7d93c28a4ddd768a845217e"
+      },
+      "data/gold/fact_invoice_line.parquet": {
+        "rows": 1044842,
+        "sha256": "6a0f63788ee07b76b28d985a9331d05fb753979e9a07f54176bcf5adafeba2bc"
+      },
+      "data/gold/mart_credit_drivers.parquet": {
+        "rows": 90,
+        "sha256": "502b54d8a99fa15237d910b1f9c4ec6fda88dc9867dd81897c6af79d4c9a5b97"
+      },
+      "data/gold/mart_market_month.parquet": {
+        "rows": 594,
+        "sha256": "21d5c6136babee0888e81b154cea9e533d946d5da7b86eddc4c7f2a3f0e715eb"
+      },
+      "data/quarantine/fx_rejected.parquet": {
+        "rows": 6,
+        "sha256": "7629a1674f9987dd6e4c2ac0651c196c3e2727bece249e6d6b38901f18328e81"
+      },
+      "data/quarantine/overlap_excluded.parquet": {
+        "rows": 22523,
+        "sha256": "04cbd8e1e5320a61ab3056a677a19a47dd056c6887bdc4183811f6e28cbd60cd"
+      },
+      "data/quarantine/retail_rejected.parquet": {
+        "rows": 6,
+        "sha256": "43c071c29de2075bf5f2c41de32db8cd6837f9f0e8d6d8db4d0ae37637b244d4"
+      },
+      "data/silver/fx_rates.parquet": {
+        "rows": 527,
+        "sha256": "86103c10f1151928b3c8c05d4f076d4be8bcbd512d545e223f91f5a52034ef4f"
+      },
+      "data/silver/invoice_lines.parquet": {
+        "rows": 1044842,
+        "sha256": "fa100425d2d9791820b11754fab10f90d990bf04f6d947685748bbf918cf4006"
+      }
+    }
+  },
+  "failure_paths": {
+    "cases": {
+      "missing_bronze_file": {
+        "args": [
+          "--skip-dashboard"
+        ],
+        "exit_code": 2,
+        "stdout_tail": "2026-12-17 08:16:19 INFO retailiq: RetailIQ run 20261217T071619Z-be3c84 started in /tmp/tmp0uk0fn9w/RetailIQ\n2026-12-17 08:16:19 INFO retailiq.ingest: Bronze online_retail_II.zip: 45622418 bytes, sha256 572e36277c2390fb (matches pinned snapshot)\n",
+        "stderr_tail": "SOURCE ERROR: Missing Bronze file data/bronze/ecb/gbp_eur_daily.csv. Copy the supplied file into place, or rerun with --download-missing to fetch it online.\n"
+      },
+      "changed_bronze_file": {
+        "args": [
+          "--skip-dashboard"
+        ],
+        "exit_code": 2,
+        "stdout_tail": "2026-12-17 08:16:20 INFO retailiq: RetailIQ run 20261217T071620Z-a07d07 started in /tmp/tmp0uk0fn9w/RetailIQ\n2026-12-17 08:16:20 INFO retailiq.ingest: Bronze online_retail_II.zip: 45622418 bytes, sha256 572e36277c2390fb (matches pinned snapshot)\n",
+        "stderr_tail": "SOURCE ERROR: gbp_eur_daily.csv hash 62ac1f4f1fb0... differs from the pinned snapshot 0eca73ec0904... Results would not be comparable. Rerun with --accept-new-source to build from the new file.\n"
+      },
+      "wrong_currency_direction_with_accept_new_source": {
+        "args": [
+          "--skip-dashboard",
+          "--accept-new-source"
+        ],
+        "exit_code": 3,
+        "stdout_tail": " sha256 572e36277c2390fb (matches pinned snapshot)\n2026-12-17 08:16:20 INFO retailiq.ingest: Bronze gbp_eur_daily.csv: 116061 bytes, sha256 149ab9e927a02c6f (DIFFERS from pinned snapshot)\n2026-12-17 08:16:25 INFO retailiq.ingest: Read sheet 'Year 2009-2010': 525461 rows\n2026-12-17 08:16:29 INFO retailiq.ingest: Read sheet 'Year 2010-2011': 541910 rows\n2026-12-17 08:16:37 INFO retailiq: Profiled 1067371 raw rows across 2 sheets\n2026-12-17 08:16:40 INFO retailiq.overlap: Overlap Year 2009-2010 vs Year 2010-2011: 22523 typed pairs in window 2010-12-01 08:26:00..2010-12-09 20:01:00; unmatched 0/0\n",
+        "stderr_tail": "PIPELINE CHECK FAILED: Currency direction is not GBP per EUR: {'CURRENCY': ['EUR'], 'CURRENCY_DENOM': ['GBP'], 'UNIT': ['GBP'], 'UNIT_MULT': ['0'], 'FREQ': ['D']}\nPrevious outputs were left unchanged.\n"
+      }
+    },
+    "expected_exit_codes": {
+      "missing_bronze_file": 2,
+      "changed_bronze_file": 2,
+      "wrong_currency_direction_with_accept_new_source": 3
+    },
+    "all_exit_codes_as_expected": true,
+    "previous_good_outputs_unchanged": true,
+    "no_half_swapped_output": true
+  },
+  "passed": true,
+  "finished_utc": "2026-12-17T07:16:42+00:00"
+}

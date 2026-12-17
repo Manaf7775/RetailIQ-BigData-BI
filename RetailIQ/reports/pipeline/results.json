@@ -1,0 +1,470 @@
+{
+  "run_id": "20261217T071013Z-c972de",
+  "generated_utc": "2026-12-17T07:10:58+00:00",
+  "input_snapshot": {
+    "data/bronze/retail/online_retail_II.zip": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+    "data/bronze/ecb/gbp_eur_daily.csv": "0eca73ec0904292b53b71561208ed0dd1039b37eab45d4cd517baa3a91767fc1"
+  },
+  "output_version": "00c586d7649e6e6b3b38dbeb61f04c5526062f0f40bda34b3188b7336d64b448",
+  "policy": {
+    "overlap": "Exclude only rows paired on all eight original fields (typed, null-safe, occurrence-numbered) in the non-precedence sheet; retained sheet = Year 2010-2011.",
+    "fx": "Latest valid ECB GBP-per-EUR observation on or before the invoice date, max 7 days; EUR = GBP / rate.",
+    "quarantine": "Lines failing any validation rule, including all bad-debt adjustment lines (invoice prefix A / stock code B)."
+  },
+  "row_accounting": {
+    "raw_rows": 1067371,
+    "accepted": 1044842,
+    "quarantined": 6,
+    "overlap_excluded": 22523,
+    "reconciles": true,
+    "each_row_in_exactly_one_category": true
+  },
+  "rule_failures": {
+    "missing_invoice": 0,
+    "missing_stock_code": 0,
+    "missing_country": 0,
+    "invalid_timestamp": 0,
+    "invalid_quantity": 0,
+    "missing_unit_price": 0,
+    "negative_unit_price": 5,
+    "bad_debt_adjustment": 6,
+    "no_fx_within_7_days": 0
+  },
+  "profile": {
+    "rows": 1067371,
+    "sheet_rows": {
+      "Year 2009-2010": 525461,
+      "Year 2010-2011": 541910
+    },
+    "null_cells": {
+      "Invoice": 0,
+      "StockCode": 0,
+      "Description": 4382,
+      "Quantity": 0,
+      "InvoiceDate": 0,
+      "Price": 0,
+      "Customer ID": 243007,
+      "Country": 0
+    },
+    "exact_repeat_rows_after_first_all_sheets": 34335,
+    "exact_repeat_rows_after_first_within_sheet": {
+      "Year 2009-2010": 6865,
+      "Year 2010-2011": 5268
+    },
+    "date_min": "2009-12-01 07:45:00",
+    "date_max": "2011-12-09 12:50:00",
+    "country_labels": 43,
+    "non_specific_country_lines": 817,
+    "distinct_invoices": 53628,
+    "distinct_stock_codes": 5304,
+    "stock_codes_with_multiple_descriptions": 1214,
+    "invoices_with_two_timestamps_in_a_sheet": 84,
+    "invoices_with_multiple_countries": 0,
+    "invoices_with_multiple_customers": 0,
+    "negative_price_lines": 5,
+    "zero_price_lines": 6202,
+    "negative_quantity_lines": 22950,
+    "credit_note_lines_C_prefix": 19494,
+    "credit_note_lines_with_positive_quantity": 1,
+    "negative_quantity_without_C_prefix": 3457,
+    "negative_quantity_without_C_prefix_zero_price": 3457,
+    "lines_by_value_sign": {
+      "positive": 1041671,
+      "negative": 19498,
+      "zero": 6202
+    },
+    "quantity_min": -80995,
+    "quantity_max": 80995,
+    "lines_abs_quantity_ge_10000": 15,
+    "non_integer_quantities": 0,
+    "prices_not_multiple_of_0_001": 0,
+    "line_type_lines": {
+      "merchandise": 1061459,
+      "postage_carriage": 3850,
+      "manual": 1426,
+      "discount": 177,
+      "fees_charges": 161,
+      "samples": 104,
+      "gift_voucher": 101,
+      "adjustment": 76,
+      "test": 17
+    },
+    "missing_customer_id_lines": 243007,
+    "missing_description_lines": 4382
+  },
+  "overlap": {
+    "sheet_ranges": {
+      "Year 2009-2010": [
+        "2009-12-01 07:45:00",
+        "2010-12-09 20:01:00"
+      ],
+      "Year 2010-2011": [
+        "2010-12-01 08:26:00",
+        "2011-12-09 12:50:00"
+      ]
+    },
+    "pairs": [
+      {
+        "window_start": "2010-12-01 08:26:00",
+        "window_end": "2010-12-09 20:01:00",
+        "retained_sheet": "Year 2010-2011",
+        "excluded_sheet": "Year 2009-2010",
+        "rows_in_window": {
+          "Year 2009-2010": 22523,
+          "Year 2010-2011": 22523
+        },
+        "source_row_range": {
+          "Year 2009-2010": [
+            502940,
+            525462
+          ],
+          "Year 2010-2011": [
+            2,
+            22524
+          ]
+        },
+        "typed_pairs": 22523,
+        "normalised_pairs": 22523,
+        "matches_only_after_normalisation": 0,
+        "distinct_line_keys": 22202,
+        "keys_only_in_excluded_sheet": 0,
+        "keys_only_in_retained_sheet": 0,
+        "keys_with_unequal_multiplicity": 0,
+        "within_sheet_repeat_occurrences": {
+          "Year 2009-2010": 321,
+          "Year 2010-2011": 321
+        },
+        "multiplicity_distribution": {
+          "1": 21906,
+          "2": 273,
+          "3": 22,
+          "5": 1
+        },
+        "unmatched_rows": {
+          "Year 2009-2010": 0,
+          "Year 2010-2011": 0
+        },
+        "positional_identical_rows": 18972,
+        "invoices": {
+          "Year 2009-2010": 1088,
+          "Year 2010-2011": 1088,
+          "common": 1088,
+          "identical_line_multisets": 1088
+        },
+        "net_gbp_in_window": {
+          "Year 2009-2010": 377488.45,
+          "Year 2010-2011": 377488.45
+        },
+        "country_totals_equal": true,
+        "countries_in_window": 18
+      }
+    ]
+  },
+  "fx": {
+    "rates": {
+      "series_key": "EXR.D.GBP.EUR.SP00.A",
+      "metadata": {
+        "CURRENCY": [
+          "GBP"
+        ],
+        "CURRENCY_DENOM": [
+          "EUR"
+        ],
+        "UNIT": [
+          "GBP"
+        ],
+        "UNIT_MULT": [
+          "0"
+        ],
+        "FREQ": [
+          "D"
+        ]
+      },
+      "observations": 533,
+      "valid": 527,
+      "rejected": 6,
+      "rejected_detail": [
+        {
+          "date": "2009-12-25",
+          "status": "H",
+          "reason": "missing_value"
+        },
+        {
+          "date": "2010-01-01",
+          "status": "H",
+          "reason": "missing_value"
+        },
+        {
+          "date": "2010-04-02",
+          "status": "H",
+          "reason": "missing_value"
+        },
+        {
+          "date": "2010-04-05",
+          "status": "H",
+          "reason": "missing_value"
+        },
+        {
+          "date": "2011-04-22",
+          "status": "H",
+          "reason": "missing_value"
+        },
+        {
+          "date": "2011-04-25",
+          "status": "H",
+          "reason": "missing_value"
+        }
+      ],
+      "first_valid": "2009-11-25",
+      "last_valid": "2011-12-09",
+      "rate_min": 0.8104,
+      "rate_max": 0.91155,
+      "max_gap_days_between_valid_observations": 5,
+      "weekend_observations": 0
+    },
+    "matching": {
+      "lines": 1044842,
+      "matched": 1044842,
+      "unmatched": 0,
+      "same_day": 907909,
+      "earlier_observation": 136933,
+      "lag_distribution_days": {
+        "0": 907909,
+        "1": 402,
+        "2": 136531
+      },
+      "max_lag_days": 2,
+      "same_day_before_publication_time": 418878,
+      "assumption": "Workbook timestamps are treated as UK local time; ECB publishes about 14:15 CET (13:15 UK)."
+    }
+  },
+  "model": {
+    "dim_date": 739,
+    "dim_country": 43,
+    "dim_product": 5303,
+    "dim_customer": 5943,
+    "fact_invoice_line": 1044842,
+    "mart_market_month": 594,
+    "mart_credit_drivers": 90
+  },
+  "integrity": {
+    "fact_rows": 1044842,
+    "fact_line_id_duplicates": 0,
+    "dim_date_rows": 739,
+    "dim_date_duplicate_keys": 0,
+    "dim_date_orphan_fact_rows": 0,
+    "dim_country_rows": 43,
+    "dim_country_duplicate_keys": 0,
+    "dim_country_orphan_fact_rows": 0,
+    "dim_product_rows": 5303,
+    "dim_product_duplicate_keys": 0,
+    "dim_product_orphan_fact_rows": 0,
+    "dim_customer_rows": 5943,
+    "dim_customer_duplicate_keys": 0,
+    "dim_customer_orphan_fact_rows": 0,
+    "fx_rate_after_invoice_date": 0,
+    "fx_lag_over_tolerance": 0,
+    "joined_rows_equal_fact_rows": true,
+    "mart_lines_equal_fact_rows": true,
+    "invoices_in_multiple_market_months": 0,
+    "mart_net_minus_fact_net_eur": -2.2724270820617676e-07
+  },
+  "kpis_full_coverage": {
+    "gross_eur": 23747490.671979047,
+    "credit_eur": 1702224.0079464172,
+    "net_eur": 22045266.66403263,
+    "positive_invoices": 40077,
+    "credit_share": 0.07168016324162467
+  },
+  "kpis_complete_months_only": {
+    "gross_eur": 23001343.804755963,
+    "credit_eur": 1462075.4053248265,
+    "net_eur": 21539268.3994312,
+    "positive_invoices": 39258,
+    "credit_share": 0.06356478202906192
+  },
+  "coverage": {
+    "first_invoice": "2009-12-01 07:45:00",
+    "last_invoice": "2011-12-09 12:50:00",
+    "partial_months": [
+      "2011-12"
+    ],
+    "complete_months": 24
+  },
+  "top_markets": [
+    {
+      "country": "United Kingdom",
+      "net_eur": 18722862.41608944,
+      "gross_eur": 20198490.495951645,
+      "credit_eur": 1475628.0798622668,
+      "credit_share": 0.07305635439232575,
+      "share_of_net": 0.8492917187813567,
+      "positive_invoices": 36535
+    },
+    {
+      "country": "EIRE",
+      "net_eur": 704590.5013591066,
+      "gross_eur": 760977.9714656307,
+      "credit_eur": 56387.47010652423,
+      "credit_share": 0.07409868908284285,
+      "share_of_net": 0.03196107863411193,
+      "positive_invoices": 626
+    },
+    {
+      "country": "Netherlands",
+      "net_eur": 635471.9583322573,
+      "gross_eur": 642100.387166454,
+      "credit_eur": 6628.428834196688,
+      "credit_share": 0.010323041329172063,
+      "share_of_net": 0.028825777796965855,
+      "positive_invoices": 228
+    },
+    {
+      "country": "Germany",
+      "net_eur": 477205.1889761141,
+      "gross_eur": 492374.78372048377,
+      "credit_eur": 15169.594744369728,
+      "credit_share": 0.0308090406859287,
+      "share_of_net": 0.021646605425494358,
+      "positive_invoices": 789
+    },
+    {
+      "country": "France",
+      "net_eur": 372820.0905578367,
+      "gross_eur": 406148.66727525066,
+      "credit_eur": 33328.576717413955,
+      "credit_share": 0.0820600420555532,
+      "share_of_net": 0.016911570916313973,
+      "positive_invoices": 622
+    },
+    {
+      "country": "Australia",
+      "net_eur": 193393.74833072707,
+      "gross_eur": 196689.05888209183,
+      "credit_eur": 3295.3105513647297,
+      "credit_share": 0.01675390878422044,
+      "share_of_net": 0.008772574688164482,
+      "positive_invoices": 95
+    },
+    {
+      "country": "Switzerland",
+      "net_eur": 114862.60934907093,
+      "gross_eur": 116353.95467460592,
+      "credit_eur": 1491.3453255349843,
+      "credit_share": 0.012817315317778952,
+      "share_of_net": 0.005210307096737145,
+      "positive_invoices": 93
+    },
+    {
+      "country": "Spain",
+      "net_eur": 104874.14222926453,
+      "gross_eur": 124762.25121448666,
+      "credit_eur": 19888.10898522214,
+      "credit_share": 0.15940806447161038,
+      "share_of_net": 0.004757218128840788,
+      "positive_invoices": 154
+    },
+    {
+      "country": "Sweden",
+      "net_eur": 101175.93676048843,
+      "gross_eur": 105938.85070100002,
+      "credit_eur": 4762.913940511596,
+      "credit_share": 0.04495908638799907,
+      "share_of_net": 0.004589463049025408,
+      "positive_invoices": 105
+    },
+    {
+      "country": "Denmark",
+      "net_eur": 74255.6851919489,
+      "gross_eur": 79000.18604374501,
+      "credit_eur": 4744.5008517961105,
+      "credit_share": 0.060056831374661876,
+      "share_of_net": 0.0033683278285356146,
+      "positive_invoices": 43
+    },
+    {
+      "country": "Belgium",
+      "net_eur": 73252.21196190098,
+      "gross_eur": 75789.09829901089,
+      "credit_eur": 2536.8863371099133,
+      "credit_share": 0.03347297162846733,
+      "share_of_net": 0.003322809067282201,
+      "positive_invoices": 149
+    },
+    {
+      "country": "Portugal",
+      "net_eur": 59738.743474831506,
+      "gross_eur": 65353.18394481493,
+      "credit_eur": 5614.440469983424,
+      "credit_share": 0.08590921101448293,
+      "share_of_net": 0.002709821767422629,
+      "positive_invoices": 95
+    }
+  ],
+  "credit_by_line_type": {
+    "merchandise": 839152.9613752884,
+    "manual": 487195.96846705227,
+    "fees_charges": 333312.6998349465,
+    "postage_carriage": 17649.929863975864,
+    "discount": 15401.33504676949,
+    "samples": 7032.901459948664,
+    "adjustment": 2374.104948509627,
+    "gift_voucher": 78.11341942728805,
+    "test": 25.99353049907578
+  },
+  "scenarios": [
+    {
+      "scenario": "A_original_baseline",
+      "lines": 1067366,
+      "gross_eur": 24280285.68425856,
+      "credit_eur": 1774732.4692896293,
+      "net_eur": 22505553.21496893,
+      "positive_invoices": 40078,
+      "credit_share": 0.07309355797408211
+    },
+    {
+      "scenario": "B_overlap_only",
+      "lines": 1044843,
+      "gross_eur": 23760113.550965756,
+      "credit_eur": 1702224.0079464172,
+      "net_eur": 22057889.54301934,
+      "positive_invoices": 40078,
+      "credit_share": 0.07164208219355199
+    },
+    {
+      "scenario": "C_adopted_policy",
+      "lines": 1044842,
+      "gross_eur": 23747490.671979047,
+      "credit_eur": 1702224.0079464172,
+      "net_eur": 22045266.66403263,
+      "positive_invoices": 40077,
+      "credit_share": 0.07168016324162467
+    },
+    {
+      "scenario": "D_blanket_distinct_rejected",
+      "lines": 1033031,
+      "gross_eur": 23693515.085548796,
+      "credit_eur": 1698475.5950479803,
+      "net_eur": 21995039.490500815,
+      "positive_invoices": 40078,
+      "credit_share": 0.0716852518047826
+    }
+  ],
+  "timings_s": {
+    "bronze_read_s": 8.31,
+    "silver_s": 16.63,
+    "gold_s": 5.396,
+    "write_s": 8.304
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "logical_cpus": 2,
+    "pandas": "2.2.3",
+    "numpy": "2.5.5",
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1"
+  },
+  "runtime_s": 45.875
+}

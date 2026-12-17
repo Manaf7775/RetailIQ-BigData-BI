@@ -1,0 +1,298 @@
+{
+  "generated_utc": "2026-12-17T07:11:10+00:00",
+  "browser": "Chromium-based 158.0.8127.107 (headless, real rendering engine)",
+  "executable": "/usr/bin/google-chrome",
+  "dashboard": "dashboard/RetailIQ_Dashboard.html",
+  "expected_values": "reports/checks/independent_check.json",
+  "passed": true,
+  "scenarios": [
+    {
+      "scenario": "Full dataset (all markets, Dec 2009–Dec 2011)",
+      "displayed": {
+        "net": "€22,045,267",
+        "gross": "€23,747,491",
+        "credit": "€1,702,224",
+        "inv": "40,077",
+        "share": "7.17%"
+      },
+      "expected": {
+        "net": 22045266.664033033,
+        "gross": 23747490.671980187,
+        "credit": 1702224.0079464223,
+        "inv": 40077,
+        "share": 7.17
+      },
+      "pass": true,
+      "problems": [],
+      "screenshot": "reports/qa/screenshots/01_full_1366x768.png"
+    },
+    {
+      "scenario": "United Kingdom",
+      "displayed": {
+        "net": "€18,722,862",
+        "gross": "€20,198,490",
+        "credit": "€1,475,628",
+        "inv": "36,535",
+        "share": "7.31%"
+      },
+      "expected": {
+        "net": 18722862.416090682,
+        "gross": 20198490.495953165,
+        "credit": 1475628.0798622612,
+        "inv": 36535,
+        "share": 7.31
+      },
+      "pass": true,
+      "problems": [],
+      "screenshot": "reports/qa/screenshots/02_uk_1366x768.png"
+    },
+    {
+      "scenario": "Spain",
+      "displayed": {
+        "net": "€104,874",
+        "gross": "€124,762",
+        "credit": "€19,888",
+        "inv": "154",
+        "share": "15.94%"
+      },
+      "expected": {
+        "net": 104874.14222926451,
+        "gross": 124762.25121448652,
+        "credit": 19888.10898522214,
+        "inv": 154,
+        "share": 15.94
+      },
+      "pass": true,
+      "problems": [],
+      "screenshot": "reports/qa/screenshots/03_spain_1366x768.png"
+    },
+    {
+      "scenario": "Germany",
+      "displayed": {
+        "net": "€477,205",
+        "gross": "€492,375",
+        "credit": "€15,170",
+        "inv": "789",
+        "share": "3.08%"
+      },
+      "expected": {
+        "net": 477205.18897611485,
+        "gross": 492374.78372048406,
+        "credit": 15169.594744369726,
+        "inv": 789,
+        "share": 3.08
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "scenario": "Jan–Nov 2011 preset (all markets)",
+      "displayed": {
+        "net": "€9,869,878",
+        "gross": "€10,581,869",
+        "credit": "€711,991",
+        "inv": "17,581",
+        "share": "6.73%"
+      },
+      "expected": {
+        "net": 9869877.929883039,
+        "gross": 10581869.388487935,
+        "credit": 711991.4586051694,
+        "inv": 17581,
+        "share": 6.73
+      },
+      "pass": true,
+      "problems": [],
+      "screenshot": "reports/qa/screenshots/04_jan_nov_2011_1366x768.png"
+    },
+    {
+      "scenario": "Spain Jan–Nov 2011",
+      "displayed": {
+        "net": "€60,630",
+        "gross": "€68,448",
+        "credit": "€7,817",
+        "inv": "84",
+        "share": "11.42%"
+      },
+      "expected": {
+        "net": 60630.19556504386,
+        "gross": 68447.6721936159,
+        "credit": 7817.476628571967,
+        "inv": 84,
+        "share": 11.42
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "scenario": "Sparse market: Saudi Arabia",
+      "displayed": {
+        "net": "€154",
+        "gross": "€171",
+        "credit": "€17",
+        "inv": "1",
+        "share": "10.11%"
+      },
+      "expected": {
+        "net": 154.08199224715142,
+        "gross": 171.40843415952074,
+        "credit": 17.32644191236932,
+        "inv": 1,
+        "share": 10.11
+      },
+      "pass": true,
+      "problems": [],
+      "screenshot": "reports/qa/screenshots/05_sparse_saudi_1366x768.png"
+    },
+    {
+      "scenario": "Sparse market shows months without lines as ✕ (not zero)",
+      "displayed": {
+        "no_record_markers": 23
+      },
+      "expected": {
+        "no_record_markers": 23
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "scenario": "Short range: Germany Mar–Apr 2011",
+      "displayed": {
+        "net": "€29,875",
+        "gross": "€30,532",
+        "credit": "€657",
+        "inv": "55",
+        "share": "2.15%"
+      },
+      "expected": {
+        "net": 29874.94526940218,
+        "gross": 30531.636717771948,
+        "credit": 656.6914483697782,
+        "inv": 55,
+        "share": 2.15
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "scenario": "Empty result: Nigeria Jan–Nov 2011",
+      "displayed": {
+        "net": "—",
+        "gross": "—",
+        "credit": "—",
+        "inv": "—",
+        "share": "—"
+      },
+      "expected": "empty",
+      "pass": true,
+      "problems": [],
+      "screenshot": "reports/qa/screenshots/06_empty_nigeria_1366x768.png"
+    },
+    {
+      "scenario": "Complete months only (excludes Dec 2011)",
+      "displayed": {
+        "net": "€21,539,268",
+        "gross": "€23,001,344",
+        "credit": "€1,462,075",
+        "inv": "39,258",
+        "share": "6.36%"
+      },
+      "expected": {
+        "net": 21539268.39943239,
+        "gross": 23001343.80475807,
+        "credit": 1462075.4053248242,
+        "inv": 39258,
+        "share": 6.36
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "scenario": "Partial month alone: Dec 2011",
+      "displayed": {
+        "net": "€505,998",
+        "gross": "€746,147",
+        "credit": "€240,149",
+        "inv": "819",
+        "share": "32.19%"
+      },
+      "expected": {
+        "net": 505998.26460121875,
+        "gross": 746146.8672228103,
+        "credit": 240148.60262159116,
+        "inv": 819,
+        "share": 32.19
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "scenario": "Reset returns to full coverage",
+      "displayed": {
+        "net": "€22,045,267",
+        "gross": "€23,747,491",
+        "credit": "€1,702,224",
+        "inv": "40,077",
+        "share": "7.17%"
+      },
+      "expected": {
+        "net": 22045266.664033033,
+        "gross": 23747490.671980187,
+        "credit": 1702224.0079464223,
+        "inv": 40077,
+        "share": 7.17
+      },
+      "pass": true,
+      "problems": []
+    },
+    {
+      "scenario": "Tooltip on hover and keyboard focus",
+      "displayed": {
+        "hover": "Nov 2011\nNet booked\n€1,704,906\nGross\n€1,760,583\nCredits\n€55,677 (3.16%)\nPositive invoices\n2,769\nNet in GBP\n£1,461,756",
+        "focus": "Oct 2010\nNet booked\n€1,237,442\nGross\n€1,330,713\nCredits\n€93,271 (7.01%)\nPositive invoices\n2,301\nNet in GBP\n£1,084,094"
+      },
+      "expected": "Month title with net, gross, credits, invoices, GBP",
+      "pass": true,
+      "problems": []
+    },
+    {
+      "scenario": "Rank markets outside the UK",
+      "displayed": {
+        "first_ranked": "Ireland (EIRE)"
+      },
+      "expected": {
+        "first_ranked": "Ireland (EIRE)"
+      },
+      "pass": true,
+      "problems": []
+    }
+  ],
+  "console_errors_or_warnings": [],
+  "external_requests": [],
+  "layout": {
+    "laptop": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "scroll_width": 1366,
+      "horizontal_overflow": false
+    },
+    "projector_1080p": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scroll_width": 1920,
+      "horizontal_overflow": false
+    },
+    "projector_720p": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "scroll_width": 1280,
+      "horizontal_overflow": false
+    }
+  }
+}

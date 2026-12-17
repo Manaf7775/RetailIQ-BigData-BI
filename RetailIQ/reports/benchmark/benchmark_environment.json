@@ -1,0 +1,52 @@
+{
+  "spark": {
+    "version": "4.3.0",
+    "master": "local[2]",
+    "default_parallelism": 2,
+    "fact_input_partitions": 2,
+    "shuffle_partitions_configured": 4,
+    "adaptive_execution": "true",
+    "java": [
+      "openjdk version \"21.0.13.1\" 2026-11-17"
+    ]
+  },
+  "generated_utc": "2026-12-17T07:06:41+00:00",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "logical_cpus": 2,
+  "memory_gb": 7.8,
+  "platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "pandas": "2.2.3",
+  "duckdb": "2.0.1",
+  "duckdb_threads": 2,
+  "repeats": 5,
+  "warmup": 1,
+  "fact_rows": 1044842,
+  "groups": 594,
+  "workload": "market-month gross/credit/net/distinct positive invoices from Gold Parquet (fact + date + country)",
+  "validation": {
+    "Pandas": {
+      "reference": true
+    },
+    "DuckDB": {
+      "same_groups_and_order": true,
+      "max_abs_diff_eur": {
+        "gross_eur": 1.1408701539039612e-07,
+        "credit_eur": 2.9103830456733704e-10,
+        "net_eur": 1.126900315284729e-07
+      },
+      "positive_invoices_equal": true,
+      "valid": true
+    },
+    "Spark local[2]": {
+      "same_groups_and_order": true,
+      "max_abs_diff_eur": {
+        "gross_eur": 3.4924596548080444e-09,
+        "credit_eur": 3.4924596548080444e-10,
+        "net_eur": 3.4924596548080444e-09
+      },
+      "positive_invoices_equal": true,
+      "valid": true
+    }
+  }
+}

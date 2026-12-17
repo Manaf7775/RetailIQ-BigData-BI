@@ -1,0 +1,54 @@
+{
+  "date_utc": "2026-12-17",
+  "environment": "fresh Python venv created from RetailIQ/requirements.txt only (Linux, Python 3.13)",
+  "cases": [
+    {
+      "package": "RetailIQ_Submission.zip",
+      "step": "run_pipeline.py without Bronze",
+      "result": "exit 2 with message 'Missing Bronze file ... Copy the supplied file into place, or rerun with --download-missing'"
+    },
+    {
+      "package": "RetailIQ_Submission.zip",
+      "step": "add the two Bronze files, run_pipeline.py --clean",
+      "result": "exit 0; RetailIQ build OK; output version 00c586d7649e (identical)"
+    },
+    {
+      "package": "RetailIQ_Submission.zip",
+      "step": "pytest",
+      "result": "30 passed"
+    },
+    {
+      "package": "RetailIQ_Submission.zip",
+      "step": "tests/browser_qa.py on the extracted dashboard",
+      "result": "passed (15 scenarios)"
+    },
+    {
+      "package": "RetailIQ_Submission.zip",
+      "step": "deck validate + open",
+      "result": "OOXML validation passed; 18 slides, notes on every slide; PDF 18 pages"
+    },
+    {
+      "package": "RetailIQ_GitReady_Source.zip",
+      "step": "pytest without data",
+      "result": "14 passed, 16 build tests skipped with a clear reason"
+    },
+    {
+      "package": "RetailIQ_Private_Working_Archive.zip + RetailIQ_Private_Silver.zip",
+      "step": "extract both into one folder, pytest before restoring Bronze",
+      "result": "29 passed, 1 skipped (Bronze hash test: files not yet restored)"
+    },
+    {
+      "package": "RetailIQ_Private_Working_Archive.zip + RetailIQ_Private_Silver.zip",
+      "step": "run_pipeline.py before restoring Bronze",
+      "result": "exit 2 with 'Missing Bronze file' message"
+    },
+    {
+      "package": "RetailIQ_Private_Working_Archive.zip + RetailIQ_Private_Silver.zip",
+      "step": "copy the original Bronze files (what restore_bronze.ps1 does), run_pipeline.py, pytest",
+      "result": "exit 0; output version 00c586d7649e; 30 passed"
+    }
+  ],
+  "defect_found_and_fixed": "First extraction attempt: reconcile.py needed python-pptx, which was only an optional dependency, so a fresh install failed after the build. python-pptx added to requirements.txt and the import made to fail with a clear 'NOT CHECKED' status; extraction test repeated and passed.",
+  "not_tested": "Windows PowerShell (run.ps1) and Power BI Desktop: not available in this environment.",
+  "note_private_split": "The private archive is split in two ZIPs under 25 MB and does not duplicate the 45 MB raw workbook, which stays in the original handoff folder; restore_bronze.ps1 copies and hash-checks it. restore_bronze.ps1 itself was not executed (no PowerShell here); the equivalent copy was."
+}

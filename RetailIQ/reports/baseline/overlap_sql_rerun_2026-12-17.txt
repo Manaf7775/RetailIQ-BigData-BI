@@ -1,0 +1,37 @@
+   matched_lines  potential_net_overlap_eur      earliest_match        latest_match
+0          22523                  447663.67 2010-12-01 08:26:00 2010-12-09 20:01:00
+     source_sheet       n     min(invoice_ts)     max(invoice_ts)
+0  Year 2010-2011  541908 2010-12-01 08:26:00 2011-12-09 12:50:00
+1  Year 2009-2010  525458 2009-12-01 07:45:00 2010-12-09 20:01:00
+        column_name   column_type
+0           invoice       VARCHAR
+1        stock_code       VARCHAR
+2       description       VARCHAR
+3          quantity        BIGINT
+4        invoice_ts  TIMESTAMP_NS
+5    unit_price_gbp        DOUBLE
+6       customer_id        BIGINT
+7           country       VARCHAR
+8      source_sheet       VARCHAR
+9        source_row        BIGINT
+10             date  TIMESTAMP_NS
+11          fx_date  TIMESTAMP_NS
+12      gbp_per_eur        DOUBLE
+13      fx_lag_days        BIGINT
+14   line_value_gbp        DOUBLE
+15   line_value_eur        DOUBLE
+16  is_cancellation       BOOLEAN
+17          line_id       VARCHAR
+18            month       VARCHAR
+Traceback (most recent call last):
+  File "<string>", line 8, in <module>
+    print(c.sql("select sum(line_value_eur) from read_parquet('RetailIQ/data/silver/invoice_lines.parquet')").fetchone())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/venv/lib/python3.13/site-packages/duckdb/_relation.py", line 3011, in guarded
+    return function(*args, **kwargs)
+  File "/home/claude/venv/lib/python3.13/site-packages/duckdb/_relation.py", line 1781, in __getattr__
+    return self._column(name)
+           ~~~~~~~~~~~~^^^^^^
+  File "/home/claude/venv/lib/python3.13/site-packages/duckdb/_relation.py", line 1808, in _column
+    raise AttributeError(msg)
+AttributeError: Relations no longer have fetchone(): a relation keeps no result between calls, so every call runs it again. Use rel.limit(1).fetchall() instead. Did you mean: 'fetchall'?

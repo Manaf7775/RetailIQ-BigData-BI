@@ -1,0 +1,68 @@
+{
+  "sheet_ranges": {
+    "Year 2009-2010": [
+      "2009-12-01 07:45:00",
+      "2010-12-09 20:01:00"
+    ],
+    "Year 2010-2011": [
+      "2010-12-01 08:26:00",
+      "2011-12-09 12:50:00"
+    ]
+  },
+  "pairs": [
+    {
+      "window_start": "2010-12-01 08:26:00",
+      "window_end": "2010-12-09 20:01:00",
+      "retained_sheet": "Year 2010-2011",
+      "excluded_sheet": "Year 2009-2010",
+      "rows_in_window": {
+        "Year 2009-2010": 22523,
+        "Year 2010-2011": 22523
+      },
+      "source_row_range": {
+        "Year 2009-2010": [
+          502940,
+          525462
+        ],
+        "Year 2010-2011": [
+          2,
+          22524
+        ]
+      },
+      "typed_pairs": 22523,
+      "normalised_pairs": 22523,
+      "matches_only_after_normalisation": 0,
+      "distinct_line_keys": 22202,
+      "keys_only_in_excluded_sheet": 0,
+      "keys_only_in_retained_sheet": 0,
+      "keys_with_unequal_multiplicity": 0,
+      "within_sheet_repeat_occurrences": {
+        "Year 2009-2010": 321,
+        "Year 2010-2011": 321
+      },
+      "multiplicity_distribution": {
+        "1": 21906,
+        "2": 273,
+        "3": 22,
+        "5": 1
+      },
+      "unmatched_rows": {
+        "Year 2009-2010": 0,
+        "Year 2010-2011": 0
+      },
+      "positional_identical_rows": 18972,
+      "invoices": {
+        "Year 2009-2010": 1088,
+        "Year 2010-2011": 1088,
+        "common": 1088,
+        "identical_line_multisets": 1088
+      },
+      "net_gbp_in_window": {
+        "Year 2009-2010": 377488.45,
+        "Year 2010-2011": 377488.45
+      },
+      "country_totals_equal": true,
+      "countries_in_window": 18
+    }
+  ]
+}

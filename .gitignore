@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.log
+.env
+# raw and customer-level data are never committed
+**/data/bronze/**/*.zip
+**/data/bronze/**/*.csv
+**/data/silver/
+**/data/quarantine/
+**/data/gold/fact_invoice_line.parquet
+**/data/gold/dim_customer.parquet

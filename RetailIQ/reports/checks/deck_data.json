@@ -1,0 +1,372 @@
+{
+  "output_version": "00c586d7649e",
+  "generated_utc": "2026-12-17T07:10:58+00:00",
+  "figs": {
+    "net_eur": "\u20ac22.05M",
+    "net_eur_full": "\u20ac22,045,266.66",
+    "gross_eur": "\u20ac23.75M",
+    "credit_eur": "\u20ac1.70M",
+    "credit_share": "7.17%",
+    "positive_invoices": "40,077",
+    "accepted_lines": "1,044,842",
+    "uk_share_of_net": "84.9%",
+    "uk_credit_share": "7.31%",
+    "spain_credit_share": "15.94%",
+    "spain_credit_share_jan_nov_2011": "11.42%",
+    "nov_2010_net": "\u20ac1.66M",
+    "nov_2011_net": "\u20ac1.70M",
+    "dec_2011_partial_net": "\u20ac0.51M"
+  },
+  "totals": {
+    "net": 22045266.66403298,
+    "gross": 23747490.67198021,
+    "credit": 1702224.0079464207,
+    "share": 0.07168016324162131,
+    "invoices": 40077
+  },
+  "rows": {
+    "raw": 1067371,
+    "accepted": 1044842,
+    "overlap": 22523,
+    "quarantined": 6,
+    "sheet1": 525461,
+    "sheet2": 541910
+  },
+  "fx": {
+    "same_day": 907909,
+    "earlier": 136933,
+    "unmatched": 0,
+    "max_lag": 2,
+    "before_pub": 418878,
+    "obs": 533,
+    "valid": 527
+  },
+  "overlap": {
+    "rows": 22523,
+    "invoices": 1088,
+    "repeats": 321,
+    "norm_only": 0,
+    "positional": 18972,
+    "value_eur": 447663.6719495915
+  },
+  "scenarios": [
+    [
+      "Original baseline (no overlap handling)",
+      22505553.21496893
+    ],
+    [
+      "Adopted: paired copies + bad-debt lines excluded",
+      22045266.66403263
+    ],
+    [
+      "Rejected: blanket DISTINCT on all fields",
+      21995039.490500815
+    ]
+  ],
+  "distinct_extra_removed": 11812,
+  "bad_debt_positive_eur": 12622.87898670882,
+  "model": {
+    "dim_date": 739,
+    "dim_country": 43,
+    "dim_product": 5303,
+    "dim_customer": 5943,
+    "fact_invoice_line": 1044842,
+    "mart_market_month": 594,
+    "mart_credit_drivers": 90
+  },
+  "uk_share": "84.9%",
+  "uk_net": "\u20ac18.72M",
+  "markets": [
+    [
+      "Ireland (EIRE)",
+      704590.5013591066,
+      0.07409868908284285
+    ],
+    [
+      "Netherlands",
+      635471.9583322573,
+      0.010323041329172063
+    ],
+    [
+      "Germany",
+      477205.1889761141,
+      0.0308090406859287
+    ],
+    [
+      "France",
+      372820.0905578367,
+      0.0820600420555532
+    ],
+    [
+      "Australia",
+      193393.74833072707,
+      0.01675390878422044
+    ],
+    [
+      "Switzerland",
+      114862.60934907093,
+      0.012817315317778952
+    ],
+    [
+      "Spain",
+      104874.14222926453,
+      0.15940806447161038
+    ],
+    [
+      "Sweden",
+      101175.93676048843,
+      0.04495908638799907
+    ],
+    [
+      "Denmark",
+      74255.6851919489,
+      0.060056831374661876
+    ]
+  ],
+  "months": [
+    [
+      "2009-12",
+      887634.0870361616
+    ],
+    [
+      "2010-01",
+      706119.7126820527
+    ],
+    [
+      "2010-02",
+      608718.8882299385
+    ],
+    [
+      "2010-03",
+      850079.6202346849
+    ],
+    [
+      "2010-04",
+      737039.7178938219
+    ],
+    [
+      "2010-05",
+      717514.0900792148
+    ],
+    [
+      "2010-06",
+      822225.5051379765
+    ],
+    [
+      "2010-07",
+      740986.1205001402
+    ],
+    [
+      "2010-08",
+      796802.8477770588
+    ],
+    [
+      "2010-09",
+      1013609.6706780612
+    ],
+    [
+      "2010-10",
+      1237442.127402818
+    ],
+    [
+      "2010-11",
+      1664759.4041720969
+    ],
+    [
+      "2010-12",
+      886458.6777241091
+    ],
+    [
+      "2011-01",
+      663226.0252908489
+    ],
+    [
+      "2011-02",
+      588769.3004502252
+    ],
+    [
+      "2011-03",
+      787272.6345102813
+    ],
+    [
+      "2011-04",
+      558903.2064476066
+    ],
+    [
+      "2011-05",
+      824580.7803748022
+    ],
+    [
+      "2011-06",
+      778863.5745333468
+    ],
+    [
+      "2011-07",
+      770588.3907060075
+    ],
+    [
+      "2011-08",
+      792051.9419539609
+    ],
+    [
+      "2011-09",
+      1169868.3718151543
+    ],
+    [
+      "2011-10",
+      1230847.4460439505
+    ],
+    [
+      "2011-11",
+      1704906.2577568786
+    ]
+  ],
+  "nov": {
+    "eur_2010": "\u20ac1.66M",
+    "eur_2011": "\u20ac1.70M",
+    "eur_change": "+2.4%",
+    "gbp_change": "+2.7%"
+  },
+  "dec2011": "\u20ac0.51M",
+  "dec2011_share": "32.2%",
+  "credit_types": [
+    [
+      "Merchandise credits",
+      839152.9613752916
+    ],
+    [
+      "Manual adjustments",
+      487195.96846705204
+    ],
+    [
+      "Marketplace & bank fees",
+      333312.6998349466
+    ],
+    [
+      "Postage, discounts, other",
+      42562.378269130015
+    ]
+  ],
+  "credit_type_shares": {
+    "merch": "49%",
+    "manual": "29%",
+    "fees": "20%",
+    "nonmerch": "51%"
+  },
+  "uk_manual": "\u20ac366k",
+  "uk_fees": "\u20ac333k",
+  "bulk_reversals": "\u20ac290k",
+  "bulk_share": "17%",
+  "spain": {
+    "share": "15.94%",
+    "share_2011": "11.42%",
+    "gross": "\u20ac125k",
+    "credit": "\u20ac20k"
+  },
+  "credit_high_small": [
+    [
+      "Singapore",
+      0.47606706960710016,
+      29091.00014553767
+    ],
+    [
+      "Hong Kong",
+      0.4150476441666485,
+      27729.193368845936
+    ],
+    [
+      "Norway",
+      0.3622997047044381,
+      64581.404557309725
+    ],
+    [
+      "Spain",
+      0.15940806447161038,
+      124762.25121448666
+    ]
+  ],
+  "bench": {
+    "duckdb": 0.2717,
+    "pandas": 0.7509,
+    "spark": 1.4824,
+    "spark_start": 6.5071,
+    "spark_name": "Spark local[2]",
+    "repeats": 5,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpus": 2,
+    "mem": 7.8,
+    "spark_version": "4.3.0",
+    "duckdb_version": "2.0.1",
+    "pandas_version": "2.2.3",
+    "partitions": 2,
+    "shuffle": 4
+  },
+  "tests": {
+    "generated_utc": "2026-12-17T07:11:05+00:00",
+    "tests": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39"
+  },
+  "browser_scenarios": 15,
+  "browser_passed": true,
+  "before_after": [
+    [
+      "Net booked value",
+      "\u20ac22.51M",
+      "\u20ac22.05M"
+    ],
+    [
+      "Gross positive value",
+      "\u20ac24.28M",
+      "\u20ac23.75M"
+    ],
+    [
+      "Credit value",
+      "\u20ac1.77M",
+      "\u20ac1.70M"
+    ],
+    [
+      "Credit share",
+      "7.31%",
+      "7.17%"
+    ],
+    [
+      "Positive invoices",
+      "40,078",
+      "40,077"
+    ],
+    [
+      "Accepted lines",
+      "1,067,366",
+      "1,044,842"
+    ],
+    [
+      "December 2010 net",
+      "\u20ac1.33M",
+      "\u20ac0.89M"
+    ],
+    [
+      "UK share of net",
+      "85.1%",
+      "84.9%"
+    ],
+    [
+      "Spain credit share",
+      "15.82%",
+      "15.94%"
+    ],
+    [
+      "UK credit share",
+      "7.48%",
+      "7.31%"
+    ],
+    [
+      "Top 5 market ranking",
+      "UK > EIRE > Netherlands > Germany > France",
+      "UK > EIRE > Netherlands > Germany > France"
+    ]
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "generated_utc": "2026-12-17T07:26:45+00:00",
+  "output_version": "00c586d7649e6e6b3b38dbeb61f04c5526062f0f40bda34b3188b7336d64b448",
+  "surfaces": {
+    "results.json": {
+      "status": "match",
+      "abs_differences": {
+        "gross_eur": 1.1622905731201172e-06,
+        "credit_eur": 3.4924596548080444e-09,
+        "net_eur": 3.501772880554199e-07,
+        "positive_invoices": 0
+      }
+    },
+    "gold_mart_market_month": {
+      "status": "match",
+      "abs_differences": {
+        "gross_eur": 1.430511474609375e-06,
+        "credit_eur": 3.259629011154175e-09,
+        "net_eur": 5.587935447692871e-07,
+        "positive_invoices": 0
+      }
+    },
+    "dashboard_payload": {
+      "status": "match",
+      "abs_differences": {
+        "gross_eur": 1.210719347000122e-06,
+        "credit_eur": 5.579320713877678e-06,
+        "net_eur": 1.0982155799865723e-05,
+        "positive_invoices": 0
+      },
+      "rows": 594
+    },
+    "powerbi_expected_values": {
+      "status": "match",
+      "abs_differences": {
+        "gross_eur": 0.001980207860469818,
+        "credit_eur": 0.0020535793155431747,
+        "net_eur": 0.004032980650663376,
+        "positive_invoices": 0
+      }
+    },
+    "slides_and_notes": {
+      "status": "match",
+      "slides": 18,
+      "missing_figures": [],
+      "unlabelled_superseded_figures": []
+    }
+  },
+  "superseded_figure_hits": [],
+  "published_figures": {
+    "net_eur": "\u20ac22.05M",
+    "net_eur_full": "\u20ac22,045,266.66",
+    "gross_eur": "\u20ac23.75M",
+    "credit_eur": "\u20ac1.70M",
+    "credit_share": "7.17%",
+    "positive_invoices": "40,077",
+    "accepted_lines": "1,044,842",
+    "uk_share_of_net": "84.9%",
+    "uk_credit_share": "7.31%",
+    "spain_credit_share": "15.94%",
+    "spain_credit_share_jan_nov_2011": "11.42%",
+    "nov_2010_net": "\u20ac1.66M",
+    "nov_2011_net": "\u20ac1.70M",
+    "dec_2011_partial_net": "\u20ac0.51M"
+  },
+  "passed": true
+}

@@ -1,0 +1,91 @@
+country,line_type,credit_lines,credit_invoices,credit_eur,largest_single_credit_eur
+Australia,merchandise,95,19,1734.604146,478.172817
+Australia,manual,2,2,1255.649801,785.633786
+Australia,postage_carriage,1,1,305.056604,305.056604
+Austria,merchandise,13,4,269.941128,54.193784
+Austria,manual,1,1,156.109276,156.109276
+Austria,postage_carriage,2,2,94.979225,48.033624
+Bahrain,merchandise,2,2,289.785848,242.532123
+Belgium,manual,1,1,1738.877363,1738.877363
+Belgium,merchandise,49,29,459.872408,23.378450
+Belgium,postage_carriage,4,4,338.136567,296.150049
+Channel Islands,merchandise,91,21,2537.628148,1034.724658
+Channel Islands,manual,3,3,1468.535092,1044.896590
+Channel Islands,postage_carriage,1,1,57.149389,57.149389
+Cyprus,merchandise,20,7,569.298069,229.246935
+Cyprus,manual,1,1,380.640950,380.640950
+Czech Republic,merchandise,4,2,132.265133,41.675893
+Czech Republic,postage_carriage,1,1,4.661733,4.661733
+Denmark,merchandise,17,8,4683.578979,4178.135788
+Denmark,postage_carriage,2,2,60.921873,40.178571
+EIRE,manual,32,32,31930.826926,3143.566176
+EIRE,merchandise,471,146,23674.865830,1431.076815
+EIRE,discount,3,3,610.663301,495.817881
+EIRE,postage_carriage,3,3,103.439711,58.941412
+EIRE,adjustment,1,1,67.674339,67.674339
+European Community,merchandise,1,1,9.567762,9.567762
+Finland,postage_carriage,4,4,205.957168,92.888244
+Finland,adjustment,2,2,163.345929,105.221573
+Finland,merchandise,11,6,104.100661,25.993530
+France,merchandise,364,111,20628.802764,1945.190328
+France,manual,5,4,12118.161831,9496.884629
+France,postage_carriage,17,17,581.612123,83.896528
+Germany,merchandise,867,282,10093.439186,271.744268
+Germany,manual,11,10,4278.421285,855.696506
+Germany,postage_carriage,18,18,711.337846,212.466650
+Germany,adjustment,3,3,86.396427,42.081759
+Greece,postage_carriage,1,1,56.773021,56.773021
+Greece,merchandise,5,2,56.596673,36.095662
+Hong Kong,manual,5,5,11496.151794,3057.193872
+Hong Kong,merchandise,1,1,12.784588,12.784588
+Israel,merchandise,2,1,266.666667,159.455974
+Italy,merchandise,59,21,822.676897,104.638934
+Italy,manual,2,2,758.781303,753.460267
+Italy,discount,3,3,530.394773,476.486860
+Italy,postage_carriage,1,1,20.495303,20.495303
+Japan,merchandise,93,20,3766.938893,1806.231909
+Japan,manual,4,4,98.679460,52.926829
+Korea,merchandise,10,1,194.882163,22.874307
+Lebanon,postage_carriage,1,1,45.048830,45.048830
+Malta,manual,2,2,3200.705029,2265.470417
+Malta,postage_carriage,1,1,152.224824,152.224824
+Malta,merchandise,14,4,104.066434,23.163776
+Netherlands,merchandise,35,11,4305.739936,586.631903
+Netherlands,discount,4,4,1590.171475,1088.097426
+Netherlands,manual,3,3,428.392681,162.905375
+Netherlands,postage_carriage,4,4,283.078138,205.690778
+Netherlands,adjustment,1,1,21.046605,21.046605
+Nigeria,merchandise,2,1,162.611965,87.415681
+Norway,manual,7,6,23212.471310,7778.837339
+Norway,merchandise,11,2,185.352490,22.816317
+Poland,merchandise,23,10,439.681159,55.830599
+Portugal,manual,7,7,4867.098393,1427.973556
+Portugal,merchandise,50,21,732.307152,101.068773
+Portugal,adjustment,1,1,15.034925,15.034925
+RSA,manual,1,1,1655.944621,1655.944621
+Saudi Arabia,merchandise,1,1,17.326442,17.326442
+Singapore,manual,7,3,13849.267191,4513.766501
+Spain,merchandise,81,24,14855.438793,1079.264138
+Spain,manual,5,5,4532.067900,1996.218952
+Spain,postage_carriage,4,4,470.543893,195.338699
+Spain,adjustment,1,1,30.058399,30.058399
+Sweden,merchandise,17,15,2314.073301,1399.870382
+Sweden,manual,3,3,2072.181817,1006.720368
+Sweden,postage_carriage,6,6,376.658823,92.410766
+Switzerland,merchandise,48,26,1287.604536,201.872110
+Switzerland,postage_carriage,4,4,203.740789,135.977337
+USA,merchandise,126,5,2394.324829,87.804878
+United Arab Emirates,merchandise,32,5,733.850419,86.013750
+United Arab Emirates,manual,1,1,575.162653,575.162653
+United Kingdom,merchandise,15357,6595,741286.117280,197467.737209
+United Kingdom,manual,430,398,365695.568270,43865.375957
+United Kingdom,fees_charges,115,111,333312.699835,23044.954911
+United Kingdom,postage_carriage,163,158,13578.114003,9078.265232
+United Kingdom,discount,158,136,12670.105498,2120.279244
+United Kingdom,samples,99,34,7032.901460,676.481109
+United Kingdom,adjustment,21,21,1948.466565,576.193748
+United Kingdom,gift_voucher,1,1,78.113419,78.113419
+United Kingdom,test,4,4,25.993530,10.397412
+Unspecified,manual,1,1,1426.273523,1426.273523
+Unspecified,adjustment,1,1,42.081759,42.081759
+Unspecified,merchandise,2,2,26.170697,13.897067

@@ -1,0 +1,5 @@
+scenario,lines,gross_eur,credit_eur,net_eur,positive_invoices,credit_share,note
+A_original_baseline,1067366,24280285.684259,1774732.469290,22505553.214969,40078,0.073094,No overlap handling; negative-price lines quarantined (original rule).
+B_overlap_only,1044843,23760113.550966,1702224.007946,22057889.543019,40078,0.071642,Paired cross-sheet copies excluded; original quarantine rule.
+C_adopted_policy,1044842,23747490.671979,1702224.007946,22045266.664033,40077,0.071680,Adopted: paired copies excluded and all six bad-debt adjustment lines quarantined.
+D_blanket_distinct_rejected,1033031,23693515.085549,1698475.595048,21995039.490501,40078,0.071685,Rejected alternative: DISTINCT on all fields also deletes legitimate repeated lines inside one sheet.

@@ -1,0 +1,10 @@
+rule,failures,description
+missing_invoice,0,Invoice number is empty.
+missing_stock_code,0,Stock code is empty.
+missing_country,0,Country label is empty.
+invalid_timestamp,0,Invoice timestamp cannot be parsed.
+invalid_quantity,0,"Quantity missing, zero or not a whole number."
+missing_unit_price,0,Unit price missing or not numeric.
+negative_unit_price,5,Unit price below zero; not a sales or credit line.
+bad_debt_adjustment,6,"Invoice prefix A / stock code B ('Adjust bad debt'): accounting write-off, outside booked-invoice scope."
+no_fx_within_7_days,0,No valid ECB observation on or up to 7 days before the invoice date.

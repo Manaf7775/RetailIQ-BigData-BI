@@ -1,0 +1,77 @@
+{
+  "profile": {
+    "rows": 1067371,
+    "sheet_rows": {
+      "Year 2009-2010": 525461,
+      "Year 2010-2011": 541910
+    },
+    "nulls": {
+      "Invoice": 0,
+      "StockCode": 0,
+      "Description": 4382,
+      "Quantity": 0,
+      "InvoiceDate": 0,
+      "Price": 0,
+      "Customer ID": 243007,
+      "Country": 0
+    },
+    "potential_exact_duplicates_after_first": 34335,
+    "date_min": "2009-12-01 07:45:00",
+    "date_max": "2011-12-09 12:50:00",
+    "countries": 43,
+    "input_workbook_bytes": 45622278
+  },
+  "quality": {
+    "retail_input": 1067371,
+    "retail_accepted": 1067366,
+    "retail_rejected": 5,
+    "fx_input": 533,
+    "fx_accepted": 527,
+    "fx_rejected": 6,
+    "fx_matched": 1067366,
+    "fx_unmatched": 0,
+    "fx_same_date": 927708,
+    "fx_prior_date": 139658,
+    "fx_max_lag_days": 2,
+    "unknown_customer_lines": 243002,
+    "negative_quantity_lines": 22950,
+    "cancellation_lines": 19494,
+    "zero_price_lines": 6202,
+    "rejection_rules": {
+      "missing_invoice": 0,
+      "missing_stock_code": 0,
+      "missing_country": 0,
+      "invalid_date": 0,
+      "invalid_quantity": 0,
+      "invalid_unit_price": 5
+    },
+    "positive_invoice_cross_market_month_count": 0,
+    "reconciled": true,
+    "gold_fact": 1067366,
+    "fact_fk_nulls": 0
+  },
+  "model": {
+    "fact_invoice_line": 1067366,
+    "dim_date": 604,
+    "dim_country": 43,
+    "dim_product": 5304,
+    "dim_customer": 5943,
+    "monthly_market": 594
+  },
+  "metrics": {
+    "net_eur": 22505553.214968726,
+    "gross_eur": 24280285.684258305,
+    "credit_eur": 1774732.46928963,
+    "purchase_invoice_market_months": 40078,
+    "distinct_positive_invoices": 40078
+  },
+  "runtime_seconds": 28.499,
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "logical_cpus": 9,
+    "pandas": "2.2.3",
+    "duckdb": "2.0.1"
+  },
+  "generated_utc": "2026-12-16T12:27:48.305900+00:00"
+}

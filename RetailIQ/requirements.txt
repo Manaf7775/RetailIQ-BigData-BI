@@ -1,0 +1,8 @@
+# Core pipeline, checks, dashboard build and tests (exact versions used for the verified build, 17 Dec 2026)
+pandas==2.2.3
+numpy==2.5.5
+duckdb==2.0.1
+pyarrow==26.0.1
+python-calamine==0.10.0
+pytest==9.2.0
+python-pptx==1.0.2      # reconciliation reads the slide deck to check every figure

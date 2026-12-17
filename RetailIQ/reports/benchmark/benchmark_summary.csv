@@ -1,0 +1,7 @@
+engine,phase,runs,median,min,max
+DuckDB,end_to_end,5,0.2717,0.2060,0.2847
+DuckDB,startup,1,0.0714,0.0714,0.0714
+Pandas,end_to_end,5,0.7509,0.6977,0.8853
+Pandas,read_fact_only,1,0.1878,0.1878,0.1878
+Spark local[2],end_to_end,5,1.4824,1.3730,1.8874
+Spark local[2],startup,1,6.5071,6.5071,6.5071

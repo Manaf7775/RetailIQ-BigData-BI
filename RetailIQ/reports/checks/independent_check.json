@@ -1,0 +1,702 @@
+{
+  "generated_utc": "2026-12-17T07:11:01+00:00",
+  "source": "sql/independent_check.sql on data/silver only (Gold read only for comparison)",
+  "output_version_checked": "00c586d7649e6e6b3b38dbeb61f04c5526062f0f40bda34b3188b7336d64b448",
+  "tolerance_eur": 0.01,
+  "passed": true,
+  "fx_rederivation": {
+    "lines": 1044842,
+    "unmatched": 0,
+    "lag_over_7_days": 0,
+    "fx_date_disagreements": 0,
+    "max_lag_days": 2
+  },
+  "totals": {
+    "lines": 1044842,
+    "gross_eur": 23747490.67198021,
+    "credit_eur": 1702224.0079464207,
+    "net_eur": 22045266.66403298,
+    "positive_invoices": 40077,
+    "net_gbp_exact": 19057376.198
+  },
+  "credit_share": 0.07168016324162131,
+  "partial_months": [
+    "2011-12"
+  ],
+  "complete_months_only": {
+    "lines": 1019316,
+    "gross_eur": 23001343.80475807,
+    "credit_eur": 1462075.4053248242,
+    "net_eur": 21539268.39943239,
+    "positive_invoices": 39258,
+    "credit_share": 0.063564782029056,
+    "months_with_lines": 24
+  },
+  "gold_comparison": {
+    "groups_only_in_check": 0,
+    "groups_only_in_gold": 0,
+    "max_abs_net_diff_eur": 3.3993273973464966e-08,
+    "max_abs_gross_diff_eur": 3.41096892952919e-08,
+    "max_abs_credit_diff_eur": 1.1641532182693481e-10,
+    "line_count_mismatches": 0,
+    "positive_invoice_mismatches": 0,
+    "max_abs_net_gbp_diff": 0.0
+  },
+  "published_total_differences": {
+    "gross_eur": 1.1622905731201172e-06,
+    "credit_eur": 3.4924596548080444e-09,
+    "net_eur": 3.501772880554199e-07,
+    "positive_invoices": 0,
+    "gold_mart_net_vs_check": 5.587935447692871e-07,
+    "summed_market_month_invoices_vs_distinct": 0
+  },
+  "contexts": {
+    "all_markets_full_coverage": {
+      "country": null,
+      "start": null,
+      "end": null,
+      "lines": 1044842,
+      "gross_eur": 23747490.671980187,
+      "credit_eur": 1702224.0079464223,
+      "net_eur": 22045266.664033033,
+      "positive_invoices": 40077,
+      "credit_share": 0.07168016324162144,
+      "months_with_lines": 25
+    },
+    "all_markets_jan_nov_2011": {
+      "country": null,
+      "start": "2011-01",
+      "end": "2011-11",
+      "lines": 473900,
+      "gross_eur": 10581869.388487935,
+      "credit_eur": 711991.4586051694,
+      "net_eur": 9869877.929883039,
+      "positive_invoices": 17581,
+      "credit_share": 0.06728409059553771,
+      "months_with_lines": 11
+    },
+    "united_kingdom_full": {
+      "country": "United Kingdom",
+      "start": null,
+      "end": null,
+      "lines": 959977,
+      "gross_eur": 20198490.495953165,
+      "credit_eur": 1475628.0798622612,
+      "net_eur": 18722862.416090682,
+      "positive_invoices": 36535,
+      "credit_share": 0.07305635439231997,
+      "months_with_lines": 25
+    },
+    "spain_full": {
+      "country": "Spain",
+      "start": null,
+      "end": null,
+      "lines": 3766,
+      "gross_eur": 124762.25121448652,
+      "credit_eur": 19888.10898522214,
+      "net_eur": 104874.14222926451,
+      "positive_invoices": 154,
+      "credit_share": 0.15940806447161057,
+      "months_with_lines": 25
+    },
+    "spain_jan_nov_2011": {
+      "country": "Spain",
+      "start": "2011-01",
+      "end": "2011-11",
+      "lines": 2387,
+      "gross_eur": 68447.6721936159,
+      "credit_eur": 7817.476628571967,
+      "net_eur": 60630.19556504386,
+      "positive_invoices": 84,
+      "credit_share": 0.11421099327467124,
+      "months_with_lines": 11
+    },
+    "germany_full": {
+      "country": "Germany",
+      "start": null,
+      "end": null,
+      "lines": 17363,
+      "gross_eur": 492374.78372048406,
+      "credit_eur": 15169.594744369726,
+      "net_eur": 477205.18897611485,
+      "positive_invoices": 789,
+      "credit_share": 0.030809040685928678,
+      "months_with_lines": 25
+    },
+    "eire_full": {
+      "country": "EIRE",
+      "start": null,
+      "end": null,
+      "lines": 17689,
+      "gross_eur": 760977.9714656305,
+      "credit_eur": 56387.47010652422,
+      "net_eur": 704590.5013591067,
+      "positive_invoices": 626,
+      "credit_share": 0.07409868908284287,
+      "months_with_lines": 25
+    },
+    "netherlands_full": {
+      "country": "Netherlands",
+      "start": null,
+      "end": null,
+      "lines": 5138,
+      "gross_eur": 642100.3871664559,
+      "credit_eur": 6628.428834196688,
+      "net_eur": 635471.9583322593,
+      "positive_invoices": 228,
+      "credit_share": 0.010323041329172033,
+      "months_with_lines": 25
+    },
+    "france_full": {
+      "country": "France",
+      "start": null,
+      "end": null,
+      "lines": 14059,
+      "gross_eur": 406148.6672752515,
+      "credit_eur": 33328.57671741395,
+      "net_eur": 372820.09055783687,
+      "positive_invoices": 622,
+      "credit_share": 0.08206004205555302,
+      "months_with_lines": 25
+    },
+    "saudi_arabia_full_sparse": {
+      "country": "Saudi Arabia",
+      "start": null,
+      "end": null,
+      "lines": 10,
+      "gross_eur": 171.40843415952074,
+      "credit_eur": 17.32644191236932,
+      "net_eur": 154.08199224715142,
+      "positive_invoices": 1,
+      "credit_share": 0.1010827850877193,
+      "months_with_lines": 2
+    },
+    "germany_mar_apr_2011_short": {
+      "country": "Germany",
+      "start": "2011-03",
+      "end": "2011-04",
+      "lines": 1066,
+      "gross_eur": 30531.636717771948,
+      "credit_eur": 656.6914483697782,
+      "net_eur": 29874.94526940218,
+      "positive_invoices": 55,
+      "credit_share": 0.021508556990904103,
+      "months_with_lines": 2
+    },
+    "nigeria_2011_empty": {
+      "country": "Nigeria",
+      "start": "2011-01",
+      "end": "2011-11",
+      "lines": 0,
+      "gross_eur": 0.0,
+      "credit_eur": 0.0,
+      "net_eur": 0.0,
+      "positive_invoices": 0,
+      "credit_share": null,
+      "months_with_lines": 0
+    },
+    "all_markets_nov_2010": {
+      "country": null,
+      "start": "2010-11",
+      "end": "2010-11",
+      "lines": 78015,
+      "gross_eur": 1720363.6260128163,
+      "credit_eur": 55604.22184064865,
+      "net_eur": 1664759.4041721704,
+      "positive_invoices": 2747,
+      "credit_share": 0.032321202913083685,
+      "months_with_lines": 1
+    },
+    "all_markets_nov_2011": {
+      "country": null,
+      "start": "2011-11",
+      "end": "2011-11",
+      "lines": 84711,
+      "gross_eur": 1760582.8083903107,
+      "credit_eur": 55676.55063345615,
+      "net_eur": 1704906.2577568567,
+      "positive_invoices": 2769,
+      "credit_share": 0.031623931784475874,
+      "months_with_lines": 1
+    },
+    "all_markets_dec_2010": {
+      "country": null,
+      "start": "2010-12",
+      "end": "2010-12",
+      "lines": 42481,
+      "gross_eur": 974827.8082342221,
+      "credit_eur": 88369.13051011629,
+      "net_eur": 886458.6777241114,
+      "positive_invoices": 1559,
+      "credit_share": 0.09065101524974534,
+      "months_with_lines": 1
+    },
+    "all_markets_dec_2011_partial": {
+      "country": null,
+      "start": "2011-12",
+      "end": "2011-12",
+      "lines": 25526,
+      "gross_eur": 746146.8672228103,
+      "credit_eur": 240148.60262159116,
+      "net_eur": 505998.26460121875,
+      "positive_invoices": 819,
+      "credit_share": 0.32185165303371743,
+      "months_with_lines": 1
+    }
+  },
+  "by_country": [
+    {
+      "country": "United Kingdom",
+      "net_eur": 18722862.416090526,
+      "gross_eur": 20198490.495952576,
+      "credit_eur": 1475628.0798622647,
+      "positive_invoices": 36535
+    },
+    {
+      "country": "EIRE",
+      "net_eur": 704590.5013591059,
+      "gross_eur": 760977.9714656308,
+      "credit_eur": 56387.470106524226,
+      "positive_invoices": 626
+    },
+    {
+      "country": "Netherlands",
+      "net_eur": 635471.9583322576,
+      "gross_eur": 642100.3871664546,
+      "credit_eur": 6628.428834196689,
+      "positive_invoices": 228
+    },
+    {
+      "country": "Germany",
+      "net_eur": 477205.18897611374,
+      "gross_eur": 492374.7837204833,
+      "credit_eur": 15169.594744369715,
+      "positive_invoices": 789
+    },
+    {
+      "country": "France",
+      "net_eur": 372820.09055783664,
+      "gross_eur": 406148.6672752508,
+      "credit_eur": 33328.57671741397,
+      "positive_invoices": 622
+    },
+    {
+      "country": "Australia",
+      "net_eur": 193393.74833072658,
+      "gross_eur": 196689.0588820913,
+      "credit_eur": 3295.3105513647292,
+      "positive_invoices": 95
+    },
+    {
+      "country": "Switzerland",
+      "net_eur": 114862.60934907108,
+      "gross_eur": 116353.95467460595,
+      "credit_eur": 1491.3453255349846,
+      "positive_invoices": 93
+    },
+    {
+      "country": "Spain",
+      "net_eur": 104874.14222926466,
+      "gross_eur": 124762.25121448681,
+      "credit_eur": 19888.108985222145,
+      "positive_invoices": 154
+    },
+    {
+      "country": "Sweden",
+      "net_eur": 101175.93676048858,
+      "gross_eur": 105938.85070100016,
+      "credit_eur": 4762.913940511596,
+      "positive_invoices": 105
+    },
+    {
+      "country": "Denmark",
+      "net_eur": 74255.68519194887,
+      "gross_eur": 79000.18604374496,
+      "credit_eur": 4744.5008517961105,
+      "positive_invoices": 43
+    },
+    {
+      "country": "Belgium",
+      "net_eur": 73252.21196190105,
+      "gross_eur": 75789.09829901092,
+      "credit_eur": 2536.886337109913,
+      "positive_invoices": 149
+    },
+    {
+      "country": "Portugal",
+      "net_eur": 59738.7434748315,
+      "gross_eur": 65353.18394481497,
+      "credit_eur": 5614.440469983423,
+      "positive_invoices": 95
+    },
+    {
+      "country": "Channel Islands",
+      "net_eur": 47727.473763004964,
+      "gross_eur": 51790.78639201972,
+      "credit_eur": 4063.3126290147284,
+      "positive_invoices": 55
+    },
+    {
+      "country": "Japan",
+      "net_eur": 46270.10665605361,
+      "gross_eur": 50135.72500925436,
+      "credit_eur": 3865.618353200752,
+      "positive_invoices": 33
+    },
+    {
+      "country": "Norway",
+      "net_eur": 41183.580756798554,
+      "gross_eur": 64581.404557309754,
+      "credit_eur": 23397.823800511163,
+      "positive_invoices": 45
+    },
+    {
+      "country": "Italy",
+      "net_eur": 35008.48565417843,
+      "gross_eur": 37140.83392904495,
+      "credit_eur": 2132.348274866509,
+      "positive_invoices": 65
+    },
+    {
+      "country": "Finland",
+      "net_eur": 34148.46395535687,
+      "gross_eur": 34621.86771342634,
+      "credit_eur": 473.4037580694643,
+      "positive_invoices": 57
+    },
+    {
+      "country": "Cyprus",
+      "net_eur": 27852.45276510211,
+      "gross_eur": 28802.391783395746,
+      "credit_eur": 949.9390182936431,
+      "positive_invoices": 37
+    },
+    {
+      "country": "Austria",
+      "net_eur": 26794.539815862976,
+      "gross_eur": 27315.569445421206,
+      "credit_eur": 521.029629558227,
+      "positive_invoices": 45
+    },
+    {
+      "country": "Greece",
+      "net_eur": 21926.864905100716,
+      "gross_eur": 22040.234599416173,
+      "credit_eur": 113.3696943154603,
+      "positive_invoices": 18
+    },
+    {
+      "country": "Hong Kong",
+      "net_eur": 16220.256986464989,
+      "gross_eur": 27729.19336884594,
+      "credit_eur": 11508.936382380958,
+      "positive_invoices": 15
+    },
+    {
+      "country": "Singapore",
+      "net_eur": 15241.732954311832,
+      "gross_eur": 29091.000145537684,
+      "credit_eur": 13849.267191225843,
+      "positive_invoices": 11
+    },
+    {
+      "country": "Israel",
+      "net_eur": 12943.012025963246,
+      "gross_eur": 13209.67869262991,
+      "credit_eur": 266.66666666666663,
+      "positive_invoices": 10
+    },
+    {
+      "country": "Poland",
+      "net_eur": 11965.310971643097,
+      "gross_eur": 12404.992130226941,
+      "credit_eur": 439.6811585838436,
+      "positive_invoices": 28
+    },
+    {
+      "country": "United Arab Emirates",
+      "net_eur": 11569.709396985949,
+      "gross_eur": 12878.722468935066,
+      "credit_eur": 1309.0130719491126,
+      "positive_invoices": 16
+    },
+    {
+      "country": "Unspecified",
+      "net_eur": 11292.620833351462,
+      "gross_eur": 12787.146812139588,
+      "credit_eur": 1494.52597878813,
+      "positive_invoices": 24
+    },
+    {
+      "country": "USA",
+      "net_eur": 7303.60467827698,
+      "gross_eur": 9697.92950721646,
+      "credit_eur": 2394.324828939482,
+      "positive_invoices": 20
+    },
+    {
+      "country": "Malta",
+      "net_eur": 6070.095309748383,
+      "gross_eur": 9527.091597220853,
+      "credit_eur": 3456.996287472466,
+      "positive_invoices": 9
+    },
+    {
+      "country": "Lithuania",
+      "net_eur": 5746.515208111527,
+      "gross_eur": 5746.515208111527,
+      "credit_eur": -0.0,
+      "positive_invoices": 6
+    },
+    {
+      "country": "Iceland",
+      "net_eur": 5667.44623962068,
+      "gross_eur": 5667.44623962068,
+      "credit_eur": -0.0,
+      "positive_invoices": 8
+    },
+    {
+      "country": "Canada",
+      "net_eur": 5551.553588695779,
+      "gross_eur": 5551.553588695779,
+      "credit_eur": -0.0,
+      "positive_invoices": 8
+    },
+    {
+      "country": "RSA",
+      "net_eur": 3859.836691742209,
+      "gross_eur": 5515.781312451756,
+      "credit_eur": 1655.944620709547,
+      "positive_invoices": 4
+    },
+    {
+      "country": "Thailand",
+      "net_eur": 3691.910661526744,
+      "gross_eur": 3691.910661526744,
+      "credit_eur": -0.0,
+      "positive_invoices": 2
+    },
+    {
+      "country": "Bahrain",
+      "net_eur": 3293.700485027063,
+      "gross_eur": 3583.4863328020915,
+      "credit_eur": 289.7858477750279,
+      "positive_invoices": 10
+    },
+    {
+      "country": "Lebanon",
+      "net_eur": 2180.3022469968582,
+      "gross_eur": 2225.351077339806,
+      "credit_eur": 45.04883034294799,
+      "positive_invoices": 2
+    },
+    {
+      "country": "Brazil",
+      "net_eur": 1611.2682171491278,
+      "gross_eur": 1611.2682171491278,
+      "credit_eur": -0.0,
+      "positive_invoices": 2
+    },
+    {
+      "country": "European Community",
+      "net_eur": 1463.0654761696042,
+      "gross_eur": 1472.6332384388522,
+      "credit_eur": 9.567762269248087,
+      "positive_invoices": 4
+    },
+    {
+      "country": "Bermuda",
+      "net_eur": 1401.7225950783002,
+      "gross_eur": 1401.7225950783002,
+      "credit_eur": -0.0,
+      "positive_invoices": 1
+    },
+    {
+      "country": "Korea",
+      "net_eur": 1132.4000363223254,
+      "gross_eur": 1327.2821989840631,
+      "credit_eur": 194.88216266173754,
+      "positive_invoices": 2
+    },
+    {
+      "country": "Czech Republic",
+      "net_eur": 828.000053091166,
+      "gross_eur": 964.926918651169,
+      "credit_eur": 136.92686556000308,
+      "positive_invoices": 2
+    },
+    {
+      "country": "West Indies",
+      "net_eur": 656.6409597257928,
+      "gross_eur": 656.6409597257928,
+      "credit_eur": -0.0,
+      "positive_invoices": 1
+    },
+    {
+      "country": "Saudi Arabia",
+      "net_eur": 154.08199224715142,
+      "gross_eur": 171.40843415952074,
+      "credit_eur": 17.32644191236932,
+      "positive_invoices": 1
+    },
+    {
+      "country": "Nigeria",
+      "net_eur": 6.675539727154706,
+      "gross_eur": 169.28750478299898,
+      "credit_eur": 162.6119650558443,
+      "positive_invoices": 2
+    }
+  ],
+  "by_month": [
+    {
+      "month": "2009-12",
+      "net_eur": 887634.0870361661,
+      "net_gbp": 799847.11,
+      "credit_eur": 28617.22879805604
+    },
+    {
+      "month": "2010-01",
+      "net_eur": 706119.7126820612,
+      "net_gbp": 624032.892,
+      "credit_eur": 32716.231503659015
+    },
+    {
+      "month": "2010-02",
+      "net_eur": 608718.8882299508,
+      "net_gbp": 533091.426,
+      "credit_eur": 23523.998137528368
+    },
+    {
+      "month": "2010-03",
+      "net_eur": 850079.62023468,
+      "net_gbp": 765848.761,
+      "credit_eur": 75408.45261289614
+    },
+    {
+      "month": "2010-04",
+      "net_eur": 737039.717893814,
+      "net_gbp": 644174.792,
+      "credit_eur": 42760.78531772282
+    },
+    {
+      "month": "2010-05",
+      "net_eur": 717514.090079201,
+      "net_gbp": 615322.83,
+      "credit_eur": 52045.57278226477
+    },
+    {
+      "month": "2010-06",
+      "net_eur": 822225.5051379706,
+      "net_gbp": 679786.61,
+      "credit_eur": 87369.58535547424
+    },
+    {
+      "month": "2010-07",
+      "net_eur": 740986.1205001443,
+      "net_gbp": 619268.15,
+      "credit_eur": 37603.37498606863
+    },
+    {
+      "month": "2010-08",
+      "net_eur": 796802.8477770614,
+      "net_gbp": 656776.34,
+      "credit_eur": 49234.48536593128
+    },
+    {
+      "month": "2010-09",
+      "net_eur": 1013609.670678054,
+      "net_gbp": 853650.431,
+      "credit_eur": 83560.2826632138
+    },
+    {
+      "month": "2010-10",
+      "net_eur": 1237442.1274028649,
+      "net_gbp": 1084094.22,
+      "credit_eur": 93270.59684607688
+    },
+    {
+      "month": "2010-11",
+      "net_eur": 1664759.4041720375,
+      "net_gbp": 1422654.642,
+      "credit_eur": 55604.221840648606
+    },
+    {
+      "month": "2010-12",
+      "net_eur": 886458.6777241322,
+      "net_gbp": 748957.02,
+      "credit_eur": 88369.13051011639
+    },
+    {
+      "month": "2011-01",
+      "net_eur": 663226.0252908448,
+      "net_gbp": 560000.26,
+      "credit_eur": 156212.52736900857
+    },
+    {
+      "month": "2011-02",
+      "net_eur": 588769.3004502258,
+      "net_gbp": 498062.65,
+      "credit_eur": 30287.353944483562
+    },
+    {
+      "month": "2011-03",
+      "net_eur": 787272.6345103013,
+      "net_gbp": 683267.08,
+      "credit_eur": 39479.829452663194
+    },
+    {
+      "month": "2011-04",
+      "net_eur": 558903.2064475999,
+      "net_gbp": 493207.121,
+      "credit_eur": 50721.325121344235
+    },
+    {
+      "month": "2011-05",
+      "net_eur": 824580.7803747968,
+      "net_gbp": 723333.51,
+      "credit_eur": 53564.6089771969
+    },
+    {
+      "month": "2011-06",
+      "net_eur": 778863.5745333299,
+      "net_gbp": 691123.12,
+      "credit_eur": 79573.57892524284
+    },
+    {
+      "month": "2011-07",
+      "net_eur": 770588.3907060073,
+      "net_gbp": 681300.111,
+      "credit_eur": 43085.81282652091
+    },
+    {
+      "month": "2011-08",
+      "net_eur": 792051.9419539118,
+      "net_gbp": 693742.57,
+      "credit_eur": 62002.74394115966
+    },
+    {
+      "month": "2011-09",
+      "net_eur": 1169868.3718151387,
+      "net_gbp": 1019687.622,
+      "credit_eur": 44615.840496420504
+    },
+    {
+      "month": "2011-10",
+      "net_eur": 1230847.4460439952,
+      "net_gbp": 1070704.67,
+      "credit_eur": 96771.28691767275
+    },
+    {
+      "month": "2011-11",
+      "net_eur": 1704906.2577568626,
+      "net_gbp": 1461756.25,
+      "credit_eur": 55676.55063345619
+    },
+    {
+      "month": "2011-12",
+      "net_eur": 505998.26460121816,
+      "net_gbp": 433686.01,
+      "credit_eur": 240148.60262159118
+    }
+  ]
+}

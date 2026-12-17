@@ -1,0 +1,19 @@
+# Environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+# Raw and customer-level data stay private (see README: Data and privacy)
+data/bronze/
+data/silver/
+data/quarantine/
+data/gold/fact_invoice_line.parquet
+data/gold/dim_customer.parquet
+# Build scratch
+.build_staging/
+.build_previous/
+reports/logs/
+*.log
+# Secrets (none are used; never commit any)
+.env
+*.key

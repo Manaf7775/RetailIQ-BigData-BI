@@ -1,0 +1,7 @@
+line_id,invoice,stock_code,unit_price_gbp,rejection_reasons
+Year 2009-2010|179405,A506401,B,-53594.36,negative_unit_price;bad_debt_adjustment
+Year 2009-2010|276276,A516228,B,-44031.79,negative_unit_price;bad_debt_adjustment
+Year 2009-2010|403474,A528059,B,-38925.87,negative_unit_price;bad_debt_adjustment
+Year 2010-2011|299984,A563185,B,11062.06,bad_debt_adjustment
+Year 2010-2011|299985,A563186,B,-11062.06,negative_unit_price;bad_debt_adjustment
+Year 2010-2011|299986,A563187,B,-11062.06,negative_unit_price;bad_debt_adjustment

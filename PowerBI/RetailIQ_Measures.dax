@@ -1,0 +1,55 @@
+// RetailIQ DAX measures. Create a table "Measures" (Enter data, one empty column) and add each measure separately.
+// STATUS: written to the KPI contract (src/retailiq/kpi.py); NOT yet validated in Power BI Desktop.
+// Formats: EUR measures as Currency EUR, 0 decimals; shares as Percentage, 2 decimals.
+
+Gross EUR =
+CALCULATE ( SUM ( fact_invoice_line[line_value_eur] ), fact_invoice_line[line_value_eur] > 0 )
+
+Credit EUR =
+- CALCULATE ( SUM ( fact_invoice_line[line_value_eur] ), fact_invoice_line[line_value_eur] < 0 )
+
+Net EUR =
+[Gross EUR] - [Credit EUR]
+
+Positive Invoices =
+CALCULATE ( DISTINCTCOUNT ( fact_invoice_line[invoice] ), fact_invoice_line[line_value_eur] > 0 )
+
+Credit Share =
+DIVIDE ( [Credit EUR], [Gross EUR] )          // blank when gross is zero
+
+Merchandise Credit EUR =
+CALCULATE ( [Credit EUR], dim_product[is_merchandise] = TRUE () )
+
+Fees Manual Other Credit EUR =
+CALCULATE ( [Credit EUR], dim_product[is_merchandise] = FALSE () )
+
+Net GBP =
+SUM ( fact_invoice_line[line_value_gbp] )
+
+Lines =
+COUNTROWS ( fact_invoice_line )
+
+// Test measure: must be 0 (within 0.01) in every filter context
+Net Check =
+[Net EUR] - SUM ( fact_invoice_line[line_value_eur] )
+
+// Same month one year earlier, complete months only. Uses dim_date as the date table
+// (Table tools > Mark as date table > dim_date[date]).
+Net EUR Same Month LY =
+CALCULATE ( [Net EUR], SAMEPERIODLASTYEAR ( dim_date[date] ), dim_date[month_is_complete] = TRUE () )
+
+Net GBP Same Month LY =
+CALCULATE ( [Net GBP], SAMEPERIODLASTYEAR ( dim_date[date] ), dim_date[month_is_complete] = TRUE () )
+
+Net EUR YoY % =
+DIVIDE ( [Net EUR] - [Net EUR Same Month LY], [Net EUR Same Month LY] )
+
+Net GBP YoY % =
+DIVIDE ( [Net GBP] - [Net GBP Same Month LY], [Net GBP Same Month LY] )
+
+// Percentage points of the EUR change explained by the exchange rate rather than trading
+Rate Effect pp =
+IF ( NOT ISBLANK ( [Net EUR YoY %] ), ( [Net EUR YoY %] - [Net GBP YoY %] ) * 100 )
+
+Coverage Note =
+"Coverage 1 Dec 2009 – 9 Dec 2011. December 2011 contains 9 days only."

@@ -1,0 +1,19 @@
+engine,phase,run,seconds
+Pandas,end_to_end,1,0.700146
+Pandas,end_to_end,2,0.697717
+Pandas,end_to_end,3,0.848730
+Pandas,end_to_end,4,0.885336
+Pandas,end_to_end,5,0.750908
+Pandas,read_fact_only,1,0.187784
+DuckDB,startup,1,0.071449
+DuckDB,end_to_end,1,0.248632
+DuckDB,end_to_end,2,0.205983
+DuckDB,end_to_end,3,0.271666
+DuckDB,end_to_end,4,0.275285
+DuckDB,end_to_end,5,0.284653
+Spark local[2],startup,1,6.507137
+Spark local[2],end_to_end,1,1.887401
+Spark local[2],end_to_end,2,1.479711
+Spark local[2],end_to_end,3,1.373029
+Spark local[2],end_to_end,4,1.482445
+Spark local[2],end_to_end,5,1.566498

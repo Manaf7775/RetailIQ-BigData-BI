@@ -1,0 +1,138 @@
+== Physical Plan ==
+AdaptiveSparkPlan (22)
++- Sort (21)
+   +- Exchange (20)
+      +- HashAggregate (19)
+         +- Exchange (18)
+            +- HashAggregate (17)
+               +- HashAggregate (16)
+                  +- Exchange (15)
+                     +- HashAggregate (14)
+                        +- Project (13)
+                           +- BroadcastHashJoin Inner BuildRight (12)
+                              :- Project (7)
+                              :  +- BroadcastHashJoin Inner BuildRight (6)
+                              :     :- Filter (2)
+                              :     :  +- Scan parquet  (1)
+                              :     +- BroadcastExchange (5)
+                              :        +- Filter (4)
+                              :           +- Scan parquet  (3)
+                              +- BroadcastExchange (11)
+                                 +- Project (10)
+                                    +- Filter (9)
+                                       +- Scan parquet  (8)
+
+
+(1) Scan parquet 
+Output [4]: [invoice#897, date_key#899, country_key#900L, line_value_eur#910]
+Batched: true
+Location: InMemoryFileIndex [file:/home/claude/work/RetailIQ_Final/RetailIQ/data/gold/fact_invoice_line.parquet]
+PushedFilters: [IsNotNull(date_key), IsNotNull(country_key)]
+ReadSchema: struct<invoice:string,date_key:int,country_key:bigint,line_value_eur:double>
+
+(2) Filter
+Input [4]: [invoice#897, date_key#899, country_key#900L, line_value_eur#910]
+Condition : (isnotnull(date_key#899) AND isnotnull(country_key#900L))
+
+(3) Scan parquet 
+Output [2]: [date_key#912, month#916]
+Batched: true
+Location: InMemoryFileIndex [file:/home/claude/work/RetailIQ_Final/RetailIQ/data/gold/dim_date.parquet]
+PushedFilters: [IsNotNull(date_key)]
+ReadSchema: struct<date_key:int,month:string>
+
+(4) Filter
+Input [2]: [date_key#912, month#916]
+Condition : isnotnull(date_key#912)
+
+(5) BroadcastExchange
+Input [2]: [date_key#912, month#916]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, false] as bigint)),false), [plan_id=2772]
+
+(6) BroadcastHashJoin
+Left keys [1]: [date_key#899]
+Right keys [1]: [date_key#912]
+Join type: Inner
+Join condition: None
+
+(7) Project
+Output [4]: [country_key#900L, invoice#897, line_value_eur#910, month#916]
+Input [6]: [invoice#897, date_key#899, country_key#900L, line_value_eur#910, date_key#912, month#916]
+
+(8) Scan parquet 
+Output [2]: [country_key#925L, country_label#926]
+Batched: true
+Location: InMemoryFileIndex [file:/home/claude/work/RetailIQ_Final/RetailIQ/data/gold/dim_country.parquet]
+PushedFilters: [IsNotNull(country_key)]
+ReadSchema: struct<country_key:bigint,country_label:string>
+
+(9) Filter
+Input [2]: [country_key#925L, country_label#926]
+Condition : isnotnull(country_key#925L)
+
+(10) Project
+Output [2]: [country_key#925L, country_label#926 AS country#929]
+Input [2]: [country_key#925L, country_label#926]
+
+(11) BroadcastExchange
+Input [2]: [country_key#925L, country#929]
+Arguments: HashedRelationBroadcastMode(List(input[0, bigint, true]),false), [plan_id=2776]
+
+(12) BroadcastHashJoin
+Left keys [1]: [country_key#900L]
+Right keys [1]: [country_key#925L]
+Join type: Inner
+Join condition: None
+
+(13) Project
+Output [4]: [invoice#897, line_value_eur#910, month#916, country#929]
+Input [6]: [country_key#900L, invoice#897, line_value_eur#910, month#916, country_key#925L, country#929]
+
+(14) HashAggregate
+Input [4]: [invoice#897, line_value_eur#910, month#916, country#929]
+Keys [3]: [month#916, country#929, CASE WHEN (line_value_eur#910 > 0.0) THEN invoice#897 END AS CASE WHEN (line_value_eur#910 > 0.0) THEN invoice#897 END#945]
+Functions [3]: [partial_sum(CASE WHEN (line_value_eur#910 > 0.0) THEN line_value_eur#910 ELSE 0.0 END), partial_sum(CASE WHEN (line_value_eur#910 < 0.0) THEN -line_value_eur#910 ELSE 0.0 END), partial_sum(line_value_eur#910)]
+Aggregate Attributes [3]: [sum(CASE WHEN (line_value_eur#910 > 0.0) THEN line_value_eur#910 ELSE 0.0 END)#942, sum(CASE WHEN (line_value_eur#910 < 0.0) THEN -line_value_eur#910 ELSE 0.0 END)#943, sum(line_value_eur#910)#941]
+Results [6]: [month#916, country#929, CASE WHEN (line_value_eur#910 > 0.0) THEN invoice#897 END#945, sum#947, sum#949, sum#951]
+
+(15) Exchange
+Input [6]: [month#916, country#929, CASE WHEN (line_value_eur#910 > 0.0) THEN invoice#897 END#945, sum#947, sum#949, sum#951]
+Arguments: hashpartitioning(month#916, country#929, CASE WHEN (line_value_eur#910 > 0.0) THEN invoice#897 END#945, 4), ENSURE_REQUIREMENTS, [plan_id=2781]
+
+(16) HashAggregate
+Input [6]: [month#916, country#929, CASE WHEN (line_value_eur#910 > 0.0) THEN invoice#897 END#945, sum#947, sum#949, sum#951]
+Keys [3]: [month#916, country#929, CASE WHEN (line_value_eur#910 > 0.0) THEN invoice#897 END#945]
+Functions [3]: [merge_sum(CASE WHEN (line_value_eur#910 > 0.0) THEN line_value_eur#910 ELSE 0.0 END), merge_sum(CASE WHEN (line_value_eur#910 < 0.0) THEN -line_value_eur#910 ELSE 0.0 END), merge_sum(line_value_eur#910)]
+Aggregate Attributes [3]: [sum(CASE WHEN (line_value_eur#910 > 0.0) THEN line_value_eur#910 ELSE 0.0 END)#942, sum(CASE WHEN (line_value_eur#910 < 0.0) THEN -line_value_eur#910 ELSE 0.0 END)#943, sum(line_value_eur#910)#941]
+Results [6]: [month#916, country#929, CASE WHEN (line_value_eur#910 > 0.0) THEN invoice#897 END#945, sum#947, sum#949, sum#951]
+
+(17) HashAggregate
+Input [6]: [month#916, country#929, CASE WHEN (line_value_eur#910 > 0.0) THEN invoice#897 END#945, sum#947, sum#949, sum#951]
+Keys [2]: [month#916, country#929]
+Functions [4]: [merge_sum(CASE WHEN (line_value_eur#910 > 0.0) THEN line_value_eur#910 ELSE 0.0 END), merge_sum(CASE WHEN (line_value_eur#910 < 0.0) THEN -line_value_eur#910 ELSE 0.0 END), merge_sum(line_value_eur#910), partial_count(distinct CASE WHEN (line_value_eur#910 > 0.0) THEN invoice#897 END#945)]
+Aggregate Attributes [4]: [sum(CASE WHEN (line_value_eur#910 > 0.0) THEN line_value_eur#910 ELSE 0.0 END)#942, sum(CASE WHEN (line_value_eur#910 < 0.0) THEN -line_value_eur#910 ELSE 0.0 END)#943, sum(line_value_eur#910)#941, count(CASE WHEN (line_value_eur#910 > 0.0) THEN invoice#897 END)#944L]
+Results [6]: [month#916, country#929, sum#947, sum#949, sum#951, count#954L]
+
+(18) Exchange
+Input [6]: [month#916, country#929, sum#947, sum#949, sum#951, count#954L]
+Arguments: hashpartitioning(month#916, country#929, 4), ENSURE_REQUIREMENTS, [plan_id=2785]
+
+(19) HashAggregate
+Input [6]: [month#916, country#929, sum#947, sum#949, sum#951, count#954L]
+Keys [2]: [month#916, country#929]
+Functions [4]: [sum(CASE WHEN (line_value_eur#910 > 0.0) THEN line_value_eur#910 ELSE 0.0 END), sum(CASE WHEN (line_value_eur#910 < 0.0) THEN -line_value_eur#910 ELSE 0.0 END), sum(line_value_eur#910), count(distinct CASE WHEN (line_value_eur#910 > 0.0) THEN invoice#897 END#945)]
+Aggregate Attributes [4]: [sum(CASE WHEN (line_value_eur#910 > 0.0) THEN line_value_eur#910 ELSE 0.0 END)#942, sum(CASE WHEN (line_value_eur#910 < 0.0) THEN -line_value_eur#910 ELSE 0.0 END)#943, sum(line_value_eur#910)#941, count(CASE WHEN (line_value_eur#910 > 0.0) THEN invoice#897 END)#944L]
+Results [6]: [month#916, country#929, sum(CASE WHEN (line_value_eur#910 > 0.0) THEN line_value_eur#910 ELSE 0.0 END)#942 AS gross_eur#931, sum(CASE WHEN (line_value_eur#910 < 0.0) THEN -line_value_eur#910 ELSE 0.0 END)#943 AS credit_eur#932, sum(line_value_eur#910)#941 AS net_eur#933, count(CASE WHEN (line_value_eur#910 > 0.0) THEN invoice#897 END)#944L AS positive_invoices#934L]
+
+(20) Exchange
+Input [6]: [month#916, country#929, gross_eur#931, credit_eur#932, net_eur#933, positive_invoices#934L]
+Arguments: rangepartitioning(month#916 ASC NULLS FIRST, country#929 ASC NULLS FIRST, 4), ENSURE_REQUIREMENTS, [plan_id=2788]
+
+(21) Sort
+Input [6]: [month#916, country#929, gross_eur#931, credit_eur#932, net_eur#933, positive_invoices#934L]
+Arguments: [month#916 ASC NULLS FIRST, country#929 ASC NULLS FIRST], true, 0
+
+(22) AdaptiveSparkPlan
+Output [6]: [month#916, country#929, gross_eur#931, credit_eur#932, net_eur#933, positive_invoices#934L]
+Arguments: isFinalPlan=false
+
