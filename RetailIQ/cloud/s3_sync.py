@@ -103,8 +103,11 @@ def check_bucket(s3, bucket: str) -> None:
 def without_columns(path: Path, columns: list) -> bytes:
     import pyarrow.parquet as pq
     tbl = pq.read_table(path)
+    present = [c for c in columns if c in tbl.column_names]
+    if not present:                      # already a cloud-safe copy
+        return path.read_bytes()
     buf = io.BytesIO()
-    pq.write_table(tbl.drop_columns(columns), buf, compression="zstd", coerce_timestamps="us")
+    pq.write_table(tbl.drop_columns(present), buf, compression="zstd", coerce_timestamps="us")
     return buf.getvalue()
 
 
