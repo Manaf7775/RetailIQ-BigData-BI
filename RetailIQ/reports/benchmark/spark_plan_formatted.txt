@@ -26,7 +26,7 @@ AdaptiveSparkPlan (22)
 (1) Scan parquet 
 Output [4]: [invoice#897, date_key#899, country_key#900L, line_value_eur#910]
 Batched: true
-Location: InMemoryFileIndex [file:/home/claude/work/RetailIQ_Final/RetailIQ/data/gold/fact_invoice_line.parquet]
+Location: InMemoryFileIndex [file:<project>/data/gold/fact_invoice_line.parquet]
 PushedFilters: [IsNotNull(date_key), IsNotNull(country_key)]
 ReadSchema: struct<invoice:string,date_key:int,country_key:bigint,line_value_eur:double>
 
@@ -37,7 +37,7 @@ Condition : (isnotnull(date_key#899) AND isnotnull(country_key#900L))
 (3) Scan parquet 
 Output [2]: [date_key#912, month#916]
 Batched: true
-Location: InMemoryFileIndex [file:/home/claude/work/RetailIQ_Final/RetailIQ/data/gold/dim_date.parquet]
+Location: InMemoryFileIndex [file:<project>/data/gold/dim_date.parquet]
 PushedFilters: [IsNotNull(date_key)]
 ReadSchema: struct<date_key:int,month:string>
 
@@ -62,7 +62,7 @@ Input [6]: [invoice#897, date_key#899, country_key#900L, line_value_eur#910, dat
 (8) Scan parquet 
 Output [2]: [country_key#925L, country_label#926]
 Batched: true
-Location: InMemoryFileIndex [file:/home/claude/work/RetailIQ_Final/RetailIQ/data/gold/dim_country.parquet]
+Location: InMemoryFileIndex [file:<project>/data/gold/dim_country.parquet]
 PushedFilters: [IsNotNull(country_key)]
 ReadSchema: struct<country_key:bigint,country_label:string>
 

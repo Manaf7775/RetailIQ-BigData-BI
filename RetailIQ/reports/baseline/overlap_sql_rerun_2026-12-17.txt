@@ -27,11 +27,11 @@ Traceback (most recent call last):
   File "<string>", line 8, in <module>
     print(c.sql("select sum(line_value_eur) from read_parquet('RetailIQ/data/silver/invoice_lines.parquet')").fetchone())
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/claude/venv/lib/python3.13/site-packages/duckdb/_relation.py", line 3011, in guarded
+  File "<venv>/lib/python3.13/site-packages/duckdb/_relation.py", line 3011, in guarded
     return function(*args, **kwargs)
-  File "/home/claude/venv/lib/python3.13/site-packages/duckdb/_relation.py", line 1781, in __getattr__
+  File "<venv>/lib/python3.13/site-packages/duckdb/_relation.py", line 1781, in __getattr__
     return self._column(name)
            ~~~~~~~~~~~~^^^^^^
-  File "/home/claude/venv/lib/python3.13/site-packages/duckdb/_relation.py", line 1808, in _column
+  File "<venv>/lib/python3.13/site-packages/duckdb/_relation.py", line 1808, in _column
     raise AttributeError(msg)
 AttributeError: Relations no longer have fetchone(): a relation keeps no result between calls, so every call runs it again. Use rel.limit(1).fetchall() instead. Did you mean: 'fetchall'?

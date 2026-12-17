@@ -1,5 +1,5 @@
 # Copy the two raw Bronze files into data\bronze (they are not duplicated in the archives).
-# Usage: .\restore_bronze.ps1 -From "C:\path\to\RetailIQ_Codex_Handoff_Claude\RetailIQ\data\bronze"
+# Usage: .\restore_bronze.ps1 -From "C:\\path\\to\\original\\RetailIQ\\data\\bronze"
 param([Parameter(Mandatory = $true)][string]$From)
 $ErrorActionPreference = "Stop"
 Set-Location -Path $PSScriptRoot

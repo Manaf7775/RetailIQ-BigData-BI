@@ -3,7 +3,7 @@
 //
 // 1. Home > Transform data > Manage parameters > New parameter
 //      Name: GoldFolder   Type: Text   Current value: full path to RetailIQ\data\gold\ ending with a backslash
-//      e.g. C:\Users\<you>\Downloads\RetailIQ_Codex_Handoff_Claude\Final\RetailIQ\data\gold\
+//      e.g. C:\\Users\\<you>\\Documents\\RetailIQ\\data\\gold\\
 // 2. For each query below: Home > New source > Blank query > Advanced editor, paste, then rename the query
 //    to the name in the comment. Parquet.Document is built into Power BI Desktop.
 

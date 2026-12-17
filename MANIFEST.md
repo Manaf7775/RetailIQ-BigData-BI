@@ -1,6 +1,6 @@
 # RetailIQ delivery manifest (17 Dec 2026, build `00c586d7649e`)
 
-Written to `C:\Users\manaf\Downloads\RetailIQ_Codex_Handoff_Claude\Final_Claude_2026-12-17\`. The original handoff files in the parent folder were not changed.
+Written to the delivery folder. The original handoff files in the parent folder were not changed.
 
 ## Packages
 
@@ -18,9 +18,9 @@ Loose copies for immediate use: `RetailIQ_Final_Presentation.pptx`, `RetailIQ_Fi
 # 1. Right-click RetailIQ_Private_Working_Archive.zip > Extract All, then the same for RetailIQ_Private_Silver.zip
 #    into the SAME folder (it adds RetailIQ\data\silver). Windows may add one extra folder level;
 #    use the folder that contains run.ps1.
-cd "$HOME\Downloads\RetailIQ_Codex_Handoff_Claude\Final_Claude_2026-12-17\RetailIQ_Private_Working_Archive\RetailIQ_Private_Working_Archive\RetailIQ"
+cd "<extracted folder>\RetailIQ"
 # 2. Copy the unchanged raw files from the original handoff (hash-checked by the build)
-.\restore_bronze.ps1 -From "$HOME\Downloads\RetailIQ_Codex_Handoff_Claude\RetailIQ\data\bronze"
+.\restore_bronze.ps1 -From "<original project folder>\RetailIQ\data\bronze"
 .\run.ps1                      # creates .venv, installs requirements.txt, builds offline, runs 30 tests
 Start-Process .\dashboard\RetailIQ_Dashboard.html
 # If scripts are blocked:

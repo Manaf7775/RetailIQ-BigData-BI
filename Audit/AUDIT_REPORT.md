@@ -2,7 +2,7 @@
 
 ## 1. What was opened and how
 
-* **Root:** `C:\Users\manaf\Downloads\RetailIQ_Codex_Handoff_Claude` (connected through the Claude desktop app). The bridge allowed listing, copying files into a cloud workspace and writing files back; there was no shell on the PC. All 75 files were copied and worked on in the workspace; the original folder was not modified. Results were written back to a new subfolder.
+* **Root:** the original handoff folder (connected through the Claude desktop app). The bridge allowed listing, copying files into a cloud workspace and writing files back; there was no shell on the PC. All 75 files were copied and worked on in the workspace; the original folder was not modified. Results were written back to a new subfolder.
 * **Integrity:** `SHA256SUMS.txt` 73/73 entries OK. Bronze hashes match the original `source_manifest.json` (ZIP `572e3627…`, ECB CSV `0eca73ec…`).
 * **Git:** no repository in the handoff; no backups other than the bundle. No newer implementation existed beside the handoff.
 * **Course materials:** the linked Drive folder could not be opened through the connected Google Drive. Requirements come from the course map in the prompt and the working brief; no rubric, marks or deadline are claimed.
