@@ -9,6 +9,13 @@ const OUT = path.resolve(ROOT, "..", "Presentation", "RetailIQ_Final_Presentatio
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, "reports/checks/deck_data.json"), "utf8"));
 const SHOT = path.join(ROOT, "reports/qa/screenshots/01_full_1366x768.png");
 const SKILL = process.env.PPTX_SKILL || "/mnt/skills/public/pptx";
+const LOGO = path.join(__dirname, "assets", "srh_logo.png");
+const HAS_LOGO = fs.existsSync(LOGO);
+let LOGO_W = 1.6, LOGO_H = 0.5;
+if (HAS_LOGO) {  // keep the logo's aspect ratio (PNG header: width/height at bytes 16-23)
+  const b = fs.readFileSync(LOGO); const pw = b.readUInt32BE(16), ph = b.readUInt32BE(20);
+  LOGO_H = 0.5; LOGO_W = Math.min(2.2, LOGO_H * pw / ph); LOGO_H = LOGO_W * ph / pw;
+}
 
 const THEME = {
   name: "RetailIQ", headFontFace: "Cambria", bodyFontFace: "Calibri",
@@ -33,8 +40,9 @@ pres.defineSlideMaster({
     { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.32, w: 12.1, h: 0.8, fontFace: "Cambria", fontSize: 30, bold: true, color: HEX.navy, valign: "top", align: "left", margin: 0 }, text: "" } },
     { placeholder: { options: { name: "sub", type: "body", x: 0.6, y: 1.08, w: 12.1, h: 0.45, fontFace: "Calibri", fontSize: 16, color: HEX.ink2, valign: "top", margin: 0 }, text: "" } },
     { text: { text: FOOT, options: { x: 0.6, y: 7.05, w: 9, h: 0.3, fontFace: "Calibri", fontSize: 10, color: HEX.muted, margin: 0 } } },
+    ...(HAS_LOGO ? [{ image: { path: LOGO, x: 12.73 - LOGO_W * 0.7, y: 6.98, w: LOGO_W * 0.7, h: LOGO_H * 0.7 } }] : []),
   ],
-  slideNumber: { x: 12.3, y: 7.05, w: 0.45, h: 0.3, fontFace: "Calibri", fontSize: 10, color: HEX.muted, align: "right" },
+  slideNumber: { x: 9.7, y: 7.05, w: 0.45, h: 0.3, fontFace: "Calibri", fontSize: 10, color: HEX.muted, align: "right" },
 });
 pres.defineSlideMaster({
   title: "RIQ_BACKUP", background: { color: HEX.white },
@@ -43,8 +51,9 @@ pres.defineSlideMaster({
     { placeholder: { options: { name: "sub", type: "body", x: 0.6, y: 1.08, w: 12.1, h: 0.45, fontFace: "Calibri", fontSize: 15, color: HEX.ink2, valign: "top", margin: 0 }, text: "" } },
     { text: { text: "BACKUP", options: { x: 11.65, y: 0.36, w: 1.05, h: 0.32, fontFace: "Calibri", fontSize: 10, bold: true, color: HEX.ink2, align: "center", fill: { color: HEX.panel }, margin: 0 } } },
     { text: { text: FOOT, options: { x: 0.6, y: 7.05, w: 9, h: 0.3, fontFace: "Calibri", fontSize: 10, color: HEX.muted, margin: 0 } } },
+    ...(HAS_LOGO ? [{ image: { path: LOGO, x: 12.73 - LOGO_W * 0.7, y: 6.98, w: LOGO_W * 0.7, h: LOGO_H * 0.7 } }] : []),
   ],
-  slideNumber: { x: 12.3, y: 7.05, w: 0.45, h: 0.3, fontFace: "Calibri", fontSize: 10, color: HEX.muted, align: "right" },
+  slideNumber: { x: 9.7, y: 7.05, w: 0.45, h: 0.3, fontFace: "Calibri", fontSize: 10, color: HEX.muted, align: "right" },
 });
 pres.defineSlideMaster({ title: "RIQ_DARK", background: { color: HEX.navy }, objects: [],
   slideNumber: { x: 12.3, y: 7.05, w: 0.45, h: 0.3, fontFace: "Calibri", fontSize: 10, color: HEX.mist, align: "right" } });
@@ -90,10 +99,14 @@ function notes(s, text, fixedSecs) {
 
 // ---------- 1 Title ----------
 let s = pres.addSlide({ masterName: "RIQ_DARK" });
-s.addText("RetailIQ", { x: 0.8, y: 1.2, w: 11.5, h: 1.0, fontFace: "Cambria", fontSize: 54, bold: true, color: HEX.white, margin: 0, isTextBox: true });
-s.addText("Where net booked value is made, and where credits should be investigated", { x: 0.8, y: 2.25, w: 11.5, h: 1.1, fontFace: "Cambria", fontSize: 30, color: HEX.white, margin: 0, isTextBox: true, valign: "top" });
+if (HAS_LOGO) {
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.8, y: 0.45, w: LOGO_W * 1.3 + 0.4, h: LOGO_H * 1.3 + 0.3, rectRadius: 0.08, fill: { color: HEX.white }, line: { color: HEX.white }, objectName: "logo panel" });
+  s.addImage({ path: LOGO, x: 1.0, y: 0.6, w: LOGO_W * 1.3, h: LOGO_H * 1.3, altText: "SRH University logo", objectName: "SRH logo" });
+}
+s.addText("RetailIQ", { x: 0.8, y: 1.6, w: 11.5, h: 1.0, fontFace: "Cambria", fontSize: 54, bold: true, color: HEX.white, margin: 0, isTextBox: true });
+s.addText("Where net booked value is made, and where credits should be investigated", { x: 0.8, y: 2.6, w: 11.5, h: 1.1, fontFace: "Cambria", fontSize: 30, color: HEX.white, margin: 0, isTextBox: true, valign: "top" });
 s.addText("UK online retailer · 1 Dec 2009 – 9 Dec 2011 · invoice lines converted to EUR with ECB daily reference rates",
-  { x: 0.8, y: 3.55, w: 11.5, h: 0.5, fontSize: 18, color: HEX.mist, margin: 0, isTextBox: true });
+  { x: 0.8, y: 3.85, w: 11.5, h: 0.5, fontSize: 18, color: HEX.mist, margin: 0, isTextBox: true });
 s.addText([{ text: "Manaf Abbas", options: { bold: true, breakLine: true } }, { text: "SRH University · Big Data and Business Intelligence (BST-CS4BD-08)" }],
   { x: 0.8, y: 5.1, w: 9, h: 0.9, fontSize: 18, color: HEX.white, margin: 0, isTextBox: true });
 s.addText("Figures from verified build " + D.output_version + " (independent SQL check passed)", { x: 0.8, y: 6.55, w: 9, h: 0.35, fontSize: 12, color: HEX.mist, margin: 0, isTextBox: true });
