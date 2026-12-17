@@ -4,24 +4,30 @@ All figures come from verified build `00c586d7649e` (independent SQL check passe
 
 Target: about 10 min 30 s including the demo, hard ceiling 12 min (working assumption; follow your lecturer's current guidance if it differs). No presentation date is printed on the deck because the dates in the project files and course calendar disagree.
 
+## The point of the project in one sentence
+
+"RetailIQ turns about a million raw sales lines into a trustworthy answer for a shop manager: the UK drives the business, November is the peak, and half of the money given back is fees and manual corrections rather than product credits, so that is where to look first; and checking the data properly, including removing 22,523 duplicated rows, changed the answer."
+
+Every slide supports one of three parts: **the question and the answer** (slides 1–2), **why you can trust it** (slides 3–6 and 10), and **what it means** (slides 7–9, 11–13).
+
 ## Timing plan (estimated)
 
 | Slide | Title | Estimated time |
 |---|---|---|
-| 1 | RetailIQ | 0:23 |
-| 2 | UK makes 84.9% of net value; half of credits are not returns | 0:33 |
-| 3 | Two open sources, one euro basis | 0:31 |
-| 4 | Medallion pipeline, from raw files to a verified cloud copy | 0:35 |
-| 5 | Every source row is accounted for exactly once | 0:37 |
-| 6 | Star schema with one fact per invoice line, one KPI contract | 0:31 |
-| 7 | Outside the UK, Ireland and the Netherlands lead | 0:28 |
-| 8 | November is the strongest complete month in both years | 0:32 |
-| 9 | Investigate manual and fee credits before product returns | 0:30 |
-| 10 | Gold layer stored and verified in AWS S3 (Frankfurt) | 0:31 |
+| 1 | RetailIQ | 0:33 |
+| 2 | UK makes 84.9% of net value; half of credits are not returns | 0:41 |
+| 3 | Two open sources, one euro basis | 0:40 |
+| 4 | Medallion pipeline, from raw files to a verified cloud copy | 0:38 |
+| 5 | Every source row is accounted for exactly once | 0:39 |
+| 6 | Star schema with one fact per invoice line, one KPI contract | 0:39 |
+| 7 | Outside the UK, Ireland and the Netherlands lead | 0:31 |
+| 8 | November is the strongest complete month in both years | 0:33 |
+| 9 | Investigate manual and fee credits before product returns | 0:34 |
+| 10 | Gold layer stored and verified in AWS S3 (Frankfurt) | 0:39 |
 | 11 | Live demo: the same answer, interactively | 1:45 |
-| 12 | At 1M rows one machine is enough; Spark pays to coordinate | 0:28 |
-| 13 | Decision, limits and next steps | 0:33 |
-| | **Total main deck** | **7:57** (plus about 45 s for transitions and switching to the browser) |
+| 12 | At 1M rows one machine is enough; Spark pays to coordinate | 0:36 |
+| 13 | Decision, limits and next steps | 0:39 |
+| | **Total main deck** | **9:07** (plus about 45 s for transitions and switching to the browser) |
 
 Slides 14–18 are backup slides for questions.
 
@@ -29,55 +35,55 @@ Slides 14–18 are backup slides for questions.
 
 ### Slide 1: RetailIQ
 
-[0:00–0:23] Good morning. I'm Manaf Abbas. RetailIQ answers one management question for a UK online retailer: which markets and months make the most net booked value, and where should a manager look first when investigating credits. Every figure today comes from one verified build of my pipeline, and the final data also sits in AWS.
+[0:00–0:33] Good morning. I'm Manaf Abbas. RetailIQ answers a question every online shop manager has: where does our money actually come from, and when we give money back, why? To answer it, I turned about a million raw sales lines into numbers a manager can trust. The one idea I want you to take away: an answer is only as good as the data behind it, and in this project, checking the data properly changed the answer.
 
 ### Slide 2: UK makes 84.9% of net value; half of credits are not returns
 
-[0:23–0:56] Here is the answer first. Net booked value over the two years is €22.05M: €23.75M of sales lines less €1.70M of credits. The UK makes 84.9% of it. Credits are 7.17% of gross value, and only about half of them are merchandise credits; the rest are manual adjustments and fees. So I recommend starting the credit investigation with UK manual credits and fee lines, and looking at Ireland and the Netherlands next, once costs are known.
+[0:33–1:14] Here is the answer first. The shop booked €22.05M net over two years. 84.9% of it comes from the UK, so this is a UK business with an international tail. The surprise is in the credits: 7.17% of sales is given back, but only about half of that is merchandise. The other half is manual adjustments and marketplace and bank fees. So my recommendation is to investigate those first: UK manual credits of €366k and fees of €333k. The rest of the talk shows how I got here, and why you can trust these numbers.
 
 ### Slide 3: Two open sources, one euro basis
 
-[0:56–1:27] Two open sources. The UCI workbook has just over a million invoice lines, priced in pounds. The ECB series is pounds per euro, so I divide, not multiply. Each line takes the latest rate on or before its date, at most seven days back, so weekends and holidays are covered and no future rate is used. Every retained line matched. The bottom row shows the Big Data Vs as measured on this data.
+[1:14–1:54] Two open datasets. UCI Online Retail II has every invoice line of the shop: just over a million rows in two Excel sheets, priced in pounds. The European Central Bank publishes the daily euro rate as pounds per euro, so I divide. Each sale takes the latest rate on or before its date, never a future one, and every line found a rate. Why euros? The reader and the four biggest markets outside the UK use euros. I keep pounds alongside, so an exchange-rate effect is never mistaken for a change in trading.
 
 ### Slide 4: Medallion pipeline, from raw files to a verified cloud copy
 
-[1:27–2:02] This is a medallion pipeline on Parquet. Bronze keeps the source files untouched and pinned by hash. Silver types every field, keeps sheet and row for lineage, joins the rate and sets rejected rows aside with reasons. Gold is a star schema with two marts, served to the dashboard, the notebook and Power BI. Every run is checked: DuckDB recomputes all KPIs from Silver, and thirty-five automated tests pass. The verified Gold layer is also copied to AWS S3 in Frankfurt.
+[1:54–2:32] This is how the data flows. Bronze keeps the raw files untouched and checks their fingerprints. Silver cleans every line, converts it to euros and sets rejected rows aside with a reason, so nothing disappears silently. Gold is a star schema with two summary tables for the dashboard, the notebook and Power BI. The key design choice: a run replaces the old results only if every check passes. The verified Gold layer is also stored in AWS in Frankfurt. So this architecture is about trust and traceability, not size.
 
 ### Slide 5: Every source row is accounted for exactly once
 
-[2:02–2:39] Every one of the 1,067,371 source rows lands in exactly one place. The key quality finding: both worksheets contain the first nine days of December 2010. I compared them on all eight fields, and every overlapping row has an identical twin, so these are copies. I remove only the paired copies and link each to its twin. That lowers net value by about €448k. A blanket DISTINCT would have been wrong, because it also deletes real repeated lines. And every line found a valid euro rate.
+[2:32–3:11] This is the slide that changed the answer. Every one of the 1,067,371 source rows ends up in exactly one place. While checking, I found that both Excel sheets contain the same nine days of December 2010: 22,523 rows, each with an identical twin. Counting both would have added about €448k of sales that never happened. I removed only the exact copies. A simple DISTINCT would have been wrong, because it also deletes 11,812 real repeated lines. Cleaning has to be precise, or you fix one error by creating another.
 
 ### Slide 6: Star schema with one fact per invoice line, one KPI contract
 
-[2:39–3:10] The star schema has one fact row per retained invoice line, joined many-to-one to date, country, product and customer. Missing customer IDs map to an unknown member, key zero, so their value is kept. The five KPIs come from one definition in the code, and the dashboard, the independent SQL and the Power BI measures all use the same formulas. The credit share is a ratio of sums, never an average of percentages.
+[3:11–3:50] To make the numbers easy to query and hard to get wrong, I used a star schema: one fact row per invoice line, linked to date, country, product and customer. Customers without an ID are kept under an unknown key, so no value is lost. All five KPIs are defined once in the code, and the dashboard, the SQL check and Power BI use those same definitions. The credit share, for example, is total credits divided by total sales, never an average of percentages. One definition means one answer, wherever you look.
 
 ### Slide 7: Outside the UK, Ireland and the Netherlands lead
 
-[3:10–3:38] By market, the UK makes 84.9% of net value, so I show it separately. Among the others, Ireland and the Netherlands lead, followed by Germany and France. The Netherlands stands out with a credit share of only about one percent. The ranking did not change after the overlap correction. These are bookings, so calling any of them an opportunity needs margin and shipping costs first.
+[3:50–4:21] Now the findings. The UK makes 84.9% of net value, so I show it separately. Outside the UK, Ireland and the Netherlands lead, followed by Germany and France. The Netherlands stands out: its credit share is about one percent, against about seven for the UK. The ranking held after the duplicate fix. But these are bookings, not profit, so before calling any market an opportunity we would need margin and shipping costs.
 
 ### Slide 8: November is the strongest complete month in both years
 
-[3:38–4:10] Over time, value builds from September and peaks in November in both years: €1.66M and €1.70M. The change is similar in euros and pounds, so it is trading, not the exchange rate. With two years, I call this a pattern to plan around, not a proven seasonal law. December 2010 was inflated by the duplicate rows and is now 0.89 million euros, and December 2011 has only nine days, so I leave it out.
+[4:21–4:54] Over time, sales build from September and peak in November in both years: €1.66M and €1.70M, the pre-Christmas season. The change is similar in euros and pounds, so it is real trading, not the exchange rate. This chart also shows why the duplicate fix matters: December 2010 looked like 1.33 million euros in the original baseline, and the real value is 0.89 million. December 2011 has only nine days, so I leave it out of the comparison.
 
 ### Slide 9: Investigate manual and fee credits before product returns
 
-[4:10–4:40] This is the credit answer. Of €1.70M in credits, only 49% are merchandise credits. So the order I recommend is: first, UK manual credit notes, €366k; second, Amazon fees and bank charges, €333k, which are costs, not returns; third, two bulk orders credited back within minutes, 17% of all credits. Spain's high share rests on a small base and falls in 2011, so it is an invoice check, not a trend.
+[4:54–5:28] This is the main business insight. Of €1.70M in credits, only 49% are merchandise credits. 29% are manual adjustments and 20% are Amazon and bank fees, which are costs, not returns. So the manager should start with three things: the UK manual credit notes, the fee lines, and two bulk orders credited back within minutes, which alone are 17% of all credits. Spain looks high, but on a small base, so that is an invoice check, not a trend.
 
 ### Slide 10: Gold layer stored and verified in AWS S3 (Frankfurt)
 
-[4:40–5:11] The final Gold layer also lives in the cloud. A CloudFormation template creates a private S3 bucket in Frankfurt with encryption, versioning and HTTPS only. My upload script writes the six Gold files with a hash for each, then downloads everything again and recomputes the KPIs from the cloud copy. They match the local build to the cent: twenty-two point zero five million euros net. No customer data goes to the cloud.
+[5:28–6:07] To make the result usable beyond my laptop, the verified Gold layer is also stored in the cloud. A CloudFormation template creates a private S3 bucket in Frankfurt: no public access, encrypted, versioned, HTTPS only. My upload script writes the six Gold files with a fingerprint each, downloads them again and recomputes the KPIs from the cloud copy. They match the local build to the cent, and no customer data goes to the cloud. The same principle as everywhere in this project: don't trust a copy until you have checked it.
 
 ### Slide 11: Live demo: the same answer, interactively
 
-[5:11–6:56] DEMO (fixed allowance 1:45). Open RetailIQ_Dashboard.html. One: with all markets, point at the five cards; net value matches slide two. Two: tick 'Rank markets outside the UK only'; Ireland and the Netherlands come first. Three: choose Spain, show the 15.94 percent credit share, then click 'Jan–Nov 2011' and show it fall to 11.42. Four: scroll to 'Where to investigate credits' and show that fees and manual credits are as large as merchandise credits for the UK. Press Reset. If the browser fails, show the screenshots in reports/qa/screenshots.
+[6:07–7:52] DEMO (fixed allowance 1:45). Open RetailIQ_Dashboard.html. One: with all markets, point at the five cards; net value matches slide two. Two: tick 'Rank markets outside the UK only'; Ireland and the Netherlands come first. Three: choose Spain, show the 15.94 percent credit share, then click 'Jan–Nov 2011' and show it fall to 11.42. Four: scroll to 'Where to investigate credits' and show that fees and manual credits are as large as merchandise credits for the UK. Press Reset. If the browser fails, show the screenshots in reports/qa/screenshots.
 
 ### Slide 12: At 1M rows one machine is enough; Spark pays to coordinate
 
-[6:56–7:24] I ran the same query on the same Parquet files in three engines, with identical results. DuckDB took 0.27 seconds, Pandas 0.75 and Spark 1.48, plus 6.5 seconds to start. Spark's plan prunes columns and broadcasts the small tables, but still needs three shuffles. This is local, not a cluster. At a million rows one machine is enough; Spark pays off when data outgrow it.
+[7:52–8:28] Is this Big Data? By volume, honestly no: a million rows fits on one machine. So I measured it. The same query took 0.27 seconds in DuckDB, 0.75 in Pandas and 1.48 in Spark, plus 6.5 seconds for Spark to start. Spark's plan reads only the columns it needs and broadcasts the small tables, but still shuffles data three times. Spark pays off on a cluster, when data outgrow one machine. Choosing the right tool for the size is part of the result.
 
 ### Slide 13: Decision, limits and next steps
 
-[7:24–7:57] To close. The decision is practical: review the UK manual credits, the fee lines and the two bulk reversals first, because that is where most credit value sits, then assess Ireland and the Netherlands. The limits are clear: booked value is not profit, credits are not verified returns, and it is two years of one retailer. Next I would need margins, reasons for manual credits, returns data and current sales. Thank you; I'm happy to take questions.
+[8:28–9:07] To bring it together. The question was where value is made and where to investigate credits. The answer: the UK drives the business, November is the peak, and half of the money given back is fees and manual corrections, so that is where to look first. You can trust these numbers because every row is accounted for, the duplicates were removed precisely, and every figure was recomputed independently, locally and in the cloud. The limits: booked value, not profit, for two years of one shop. Thank you; I'm happy to take questions.
 
 ### Backup slide 14: Before and after the overlap and adjustment review
 

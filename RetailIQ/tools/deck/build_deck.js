@@ -110,7 +110,7 @@ s.addText("UK online retailer · 1 Dec 2009 – 9 Dec 2011 · 1.07 million invoi
 s.addText([{ text: "Manaf Abbas", options: { bold: true, breakLine: true } }, { text: "SRH University · Big Data and Business Intelligence (BST-CS4BD-08)" }],
   { x: 0.8, y: 5.2, w: 9, h: 0.9, fontSize: 18, color: HEX.white, margin: 0, isTextBox: true });
 s.addText("Verified build " + D.output_version + " · github.com/Manaf7775/RetailIQ-BigData-BI", { x: 0.8, y: 6.6, w: 9.5, h: 0.35, fontSize: 12, color: HEX.mist, margin: 0, isTextBox: true });
-notes(s, `Good morning. I'm Manaf Abbas. RetailIQ answers one management question for a UK online retailer: which markets and months make the most net booked value, and where should a manager look first when investigating credits. Every figure today comes from one verified build of my pipeline, and the final data also sits in AWS.`);
+notes(s, `Good morning. I'm Manaf Abbas. RetailIQ answers a question every online shop manager has: where does our money actually come from, and when we give money back, why? To answer it, I turned about a million raw sales lines into numbers a manager can trust. The one idea I want you to take away: an answer is only as good as the data behind it, and in this project, checking the data properly changed the answer.`);
 
 // ---------- 2 Answer first ----------
 s = pres.addSlide({ masterName: "RIQ_CONTENT" });
@@ -126,7 +126,7 @@ s.addText([
   { x: 0.85, y: 4.78, w: 11.6, h: 1.05, margin: 0, isTextBox: true, valign: "top", paraSpaceAfter: 4 });
 s.addText("Scope: descriptive and diagnostic. Booked value is not profit or cash; credits are not verified returns.", { x: 0.6, y: 6.15, w: 12.1, h: 0.35, fontSize: 13, color: HEX.ink2, italic: true, margin: 0, isTextBox: true });
 source(s, "Gold build " + D.output_version + "; reports/checks/independent_check.json; mart_credit_drivers.");
-notes(s, `Here is the answer first. Net booked value over the two years is ${D.figs.net_eur}: ${D.figs.gross_eur} of sales lines less ${D.figs.credit_eur} of credits. The UK makes ${D.uk_share} of it. Credits are ${D.figs.credit_share} of gross value, and only about half of them are merchandise credits; the rest are manual adjustments and fees. So I recommend starting the credit investigation with UK manual credits and fee lines, and looking at Ireland and the Netherlands next, once costs are known.`);
+notes(s, `Here is the answer first. The shop booked ${D.figs.net_eur} net over two years. ${D.uk_share} of it comes from the UK, so this is a UK business with an international tail. The surprise is in the credits: ${D.figs.credit_share} of sales is given back, but only about half of that is merchandise. The other half is manual adjustments and marketplace and bank fees. So my recommendation is to investigate those first: UK manual credits of ${D.uk_manual} and fees of ${D.uk_fees}. The rest of the talk shows how I got here, and why you can trust these numbers.`);
 
 // ---------- 3 Sources ----------
 s = pres.addSlide({ masterName: "RIQ_CONTENT" });
@@ -142,7 +142,7 @@ s.addText(`Join rule: latest rate on or before the invoice date, at most 7 days 
     s.addText([{ text: v[0], options: { bold: true, color: HEX.blue, fontSize: 15, breakLine: true } }, { text: v[1], options: { color: HEX.ink, fontSize: 14 } }],
       { x: x + 0.18, y: 5.05, w: 2.6, h: 1.1, margin: 0, isTextBox: true, valign: "middle" }); });
 source(s, "archive.ics.uci.edu/dataset/502; data.ecb.europa.eu EXR.D.GBP.EUR.SP00.A; reports/pipeline/source_manifest.json (SHA-256).");
-notes(s, `Two open sources. The UCI workbook has just over a million invoice lines, priced in pounds. The ECB series is pounds per euro, so I divide, not multiply. Each line takes the latest rate on or before its date, at most seven days back, so weekends and holidays are covered and no future rate is used. Every retained line matched. The bottom row shows the Big Data Vs as measured on this data.`);
+notes(s, `Two open datasets. UCI Online Retail II has every invoice line of the shop: just over a million rows in two Excel sheets, priced in pounds. The European Central Bank publishes the daily euro rate as pounds per euro, so I divide. Each sale takes the latest rate on or before its date, never a future one, and every line found a rate. Why euros? The reader and the four biggest markets outside the UK use euros. I keep pounds alongside, so an exchange-rate effect is never mistaken for a change in trading.`);
 
 // ---------- 4 Architecture ----------
 s = pres.addSlide({ masterName: "RIQ_CONTENT" });
@@ -160,7 +160,7 @@ s.addText([{ text: "AWS S3 · Frankfurt (eu-central-1)", options: { bold: true, 
   { x: 6.96, y: 4.63, w: 5.62, h: 1.34, margin: 0, isTextBox: true, valign: "top", paraSpaceAfter: 3 });
 arrow(s, 8.21, 3.92, 8.21, 4.53, HEX.orange);
 source(s, "src/retailiq/*.py; sql/independent_check.sql; cloud/; reports/tests/verify_runs.json.");
-notes(s, `This is a medallion pipeline on Parquet. Bronze keeps the source files untouched and pinned by hash. Silver types every field, keeps sheet and row for lineage, joins the rate and sets rejected rows aside with reasons. Gold is a star schema with two marts, served to the dashboard, the notebook and Power BI. Every run is checked: DuckDB recomputes all KPIs from Silver, and thirty-five automated tests pass. The verified Gold layer is also copied to AWS S3 in Frankfurt.`);
+notes(s, `This is how the data flows. Bronze keeps the raw files untouched and checks their fingerprints. Silver cleans every line, converts it to euros and sets rejected rows aside with a reason, so nothing disappears silently. Gold is a star schema with two summary tables for the dashboard, the notebook and Power BI. The key design choice: a run replaces the old results only if every check passes. The verified Gold layer is also stored in AWS in Frankfurt. So this architecture is about trust and traceability, not size.`);
 
 // ---------- 5 Data quality ----------
 s = pres.addSlide({ masterName: "RIQ_CONTENT" });
@@ -175,7 +175,7 @@ const qc = [["Copies, not new sales", `Both sheets hold 1–9 Dec 2010. All ${n0
             ["Every line has a rate", `${n0(D.fx.same_day)} same-day and ${n0(D.fx.earlier)} earlier rates (max ${D.fx.max_lag} days). 0 unmatched, 0 future rates.`]];
 qc.forEach((c, i) => box(s, 0.6 + i * 4.1, 3.75, 3.9, 2.15, c[0], c[1], { hs: 17, bs: 15.5 }));
 source(s, "reports/pipeline/results.json (row_accounting, overlap, fx); data/quarantine/overlap_excluded.parquet.");
-notes(s, `Every one of the ${n0(D.rows.raw)} source rows lands in exactly one place. The key quality finding: both worksheets contain the first nine days of December 2010. I compared them on all eight fields, and every overlapping row has an identical twin, so these are copies. I remove only the paired copies and link each to its twin. That lowers net value by about ${eurK(D.overlap.value_eur)}. A blanket DISTINCT would have been wrong, because it also deletes real repeated lines. And every line found a valid euro rate.`);
+notes(s, `This is the slide that changed the answer. Every one of the ${n0(D.rows.raw)} source rows ends up in exactly one place. While checking, I found that both Excel sheets contain the same nine days of December 2010: ${n0(D.rows.overlap)} rows, each with an identical twin. Counting both would have added about ${eurK(D.overlap.value_eur)} of sales that never happened. I removed only the exact copies. A simple DISTINCT would have been wrong, because it also deletes ${n0(D.distinct_extra_removed)} real repeated lines. Cleaning has to be precise, or you fix one error by creating another.`);
 
 // ---------- 6 Model + KPIs ----------
 s = pres.addSlide({ masterName: "RIQ_CONTENT" });
@@ -198,7 +198,7 @@ s.addTable(kpi.map((r, i) => r.map((c, j) => ({ text: c, options: { bold: i === 
 s.addText(`Marts: market-month (${D.model.mart_market_month} rows) and credit drivers (${D.model.mart_credit_drivers}). Hashed surrogate keys stay stable across refreshes; joins are many-to-one.`,
   { x: 6.85, y: 5.4, w: 5.85, h: 0.9, fontSize: 13.5, color: HEX.ink2, margin: 0, isTextBox: true, valign: "top" });
 source(s, "src/retailiq/model.py, kpi.py; reports/pipeline/results.json (model, integrity).");
-notes(s, `The star schema has one fact row per retained invoice line, joined many-to-one to date, country, product and customer. Missing customer IDs map to an unknown member, key zero, so their value is kept. The five KPIs come from one definition in the code, and the dashboard, the independent SQL and the Power BI measures all use the same formulas. The credit share is a ratio of sums, never an average of percentages.`);
+notes(s, `To make the numbers easy to query and hard to get wrong, I used a star schema: one fact row per invoice line, linked to date, country, product and customer. Customers without an ID are kept under an unknown key, so no value is lost. All five KPIs are defined once in the code, and the dashboard, the SQL check and Power BI use those same definitions. The credit share, for example, is total credits divided by total sales, never an average of percentages. One definition means one answer, wherever you look.`);
 
 // ---------- 7 Markets ----------
 s = pres.addSlide({ masterName: "RIQ_CONTENT" });
@@ -214,7 +214,7 @@ s.addText([{ text: "Credit share", options: { bold: true, color: HEX.navy, break
   { x: 9.35, y: 3.95, w: 3.1, h: 1.45, fontSize: 15, margin: 0, isTextBox: true, valign: "top" });
 s.addText("Ranking unchanged by the overlap fix", { x: 9.35, y: 5.6, w: 3.1, h: 0.6, fontSize: 13, italic: true, color: HEX.ink2, margin: 0, isTextBox: true, valign: "top" });
 source(s, "Gold mart_market_month; reports/pipeline/country_summary.csv. EIRE is the source label for Ireland.");
-notes(s, `By market, the UK makes ${D.uk_share} of net value, so I show it separately. Among the others, Ireland and the Netherlands lead, followed by Germany and France. The Netherlands stands out with a credit share of only about one percent. The ranking did not change after the overlap correction. These are bookings, so calling any of them an opportunity needs margin and shipping costs first.`);
+notes(s, `Now the findings. The UK makes ${D.uk_share} of net value, so I show it separately. Outside the UK, Ireland and the Netherlands lead, followed by Germany and France. The Netherlands stands out: its credit share is about one percent, against about seven for the UK. The ranking held after the duplicate fix. But these are bookings, not profit, so before calling any market an opportunity we would need margin and shipping costs.`);
 
 // ---------- 8 Months ----------
 s = pres.addSlide({ masterName: "RIQ_CONTENT" });
@@ -231,7 +231,7 @@ s.addChart(pres.charts.BAR, [
  ["December 2011", `${D.dec2011} in 9 days; credit share ${D.dec2011_share} from one bulk reversal`]]
   .forEach((c, i) => box(s, 9.35, 1.85 + i * 1.55, 3.35, 1.4, c[0], c[1], { hs: 15, bs: 13.5, hc: i === 0 ? HEX.orangeText : HEX.navy }));
 source(s, "Gold mart_market_month (complete months); GBP from the same mart. Two Novembers suggest a pattern, not a proven seasonal law.");
-notes(s, `Over time, value builds from September and peaks in November in both years: ${D.nov.eur_2010} and ${D.nov.eur_2011}. The change is similar in euros and pounds, so it is trading, not the exchange rate. With two years, I call this a pattern to plan around, not a proven seasonal law. December 2010 was inflated by the duplicate rows and is now 0.89 million euros, and December 2011 has only nine days, so I leave it out.`);
+notes(s, `Over time, sales build from September and peak in November in both years: ${D.nov.eur_2010} and ${D.nov.eur_2011}, the pre-Christmas season. The change is similar in euros and pounds, so it is real trading, not the exchange rate. This chart also shows why the duplicate fix matters: December 2010 looked like 1.33 million euros in the original baseline, and the real value is 0.89 million. December 2011 has only nine days, so I leave it out of the comparison.`);
 
 // ---------- 9 Credits ----------
 s = pres.addSlide({ masterName: "RIQ_CONTENT" });
@@ -250,7 +250,7 @@ s.addText(`Only ${D.credit_type_shares.merch} of credit value is merchandise; ma
 s.addText(`Spain's ${D.spain.share} rests on ${D.spain.gross} gross and falls to ${D.spain.share_2011} for Jan–Nov 2011: check invoices before any policy change.`,
   { x: 7.6, y: 5.75, w: 5.1, h: 0.75, fontSize: 13, italic: true, color: HEX.ink2, margin: 0, isTextBox: true, valign: "top" });
 source(s, "Gold mart_credit_drivers; reports/pipeline/top_credit_lines.csv.");
-notes(s, `This is the credit answer. Of ${D.figs.credit_eur} in credits, only ${D.credit_type_shares.merch} are merchandise credits. So the order I recommend is: first, UK manual credit notes, ${D.uk_manual}; second, Amazon fees and bank charges, ${D.uk_fees}, which are costs, not returns; third, two bulk orders credited back within minutes, ${D.bulk_share} of all credits. Spain's high share rests on a small base and falls in 2011, so it is an invoice check, not a trend.`);
+notes(s, `This is the main business insight. Of ${D.figs.credit_eur} in credits, only ${D.credit_type_shares.merch} are merchandise credits. ${D.credit_type_shares.manual} are manual adjustments and ${D.credit_type_shares.fees} are Amazon and bank fees, which are costs, not returns. So the manager should start with three things: the UK manual credit notes, the fee lines, and two bulk orders credited back within minutes, which alone are ${D.bulk_share} of all credits. Spain looks high, but on a small base, so that is an invoice check, not a trend.`);
 
 // ---------- 10 AWS cloud ----------
 s = pres.addSlide({ masterName: "RIQ_CONTENT" });
@@ -271,7 +271,7 @@ s.addText([{ text: "$ python3 cloud/s3_sync.py --bucket retailiq-datalake-… --
            { text: `Verification PASSED: 6 objects, net EUR from S3 = ${D.figs.net_eur_full.replace("€", "")}`, options: { color: "7EE2A8", bold: true } }],
   { x: 0.85, y: 5.52, w: 11.6, h: 0.92, fontFace: "Courier New", fontSize: 15, margin: 0, isTextBox: true, valign: "middle", paraSpaceAfter: 4 });
 source(s, "reports/cloud/s3_verification_aws_2026-12-17.json; cloud/retailiq_s3_bucket.yaml; cloud/s3_sync.py.");
-notes(s, `The final Gold layer also lives in the cloud. A CloudFormation template creates a private S3 bucket in Frankfurt with encryption, versioning and HTTPS only. My upload script writes the six Gold files with a hash for each, then downloads everything again and recomputes the KPIs from the cloud copy. They match the local build to the cent: twenty-two point zero five million euros net. No customer data goes to the cloud.`);
+notes(s, `To make the result usable beyond my laptop, the verified Gold layer is also stored in the cloud. A CloudFormation template creates a private S3 bucket in Frankfurt: no public access, encrypted, versioned, HTTPS only. My upload script writes the six Gold files with a fingerprint each, downloads them again and recomputes the KPIs from the cloud copy. They match the local build to the cent, and no customer data goes to the cloud. The same principle as everywhere in this project: don't trust a copy until you have checked it.`);
 
 // ---------- 11 Demo ----------
 s = pres.addSlide({ masterName: "RIQ_CONTENT" });
@@ -301,7 +301,7 @@ s.addText(`Spark also needs ${D.bench.spark_start.toFixed(1)} s to start. Build 
 box(s, 7.5, 1.85, 5.2, 1.75, "What the Spark plan shows", "Reads 4 of 15 fact columns (column pruning)\nSmall tables broadcast: joins need no shuffle\n3 shuffles: distinct count, totals and sort", { hs: 16, bs: 14 });
 box(s, 7.5, 3.85, 5.2, 1.35, "Verdict", "No universal winner. Spark pays off on a cluster (HDFS + YARN) when data outgrow one machine.", { hs: 16, bs: 14, fill: "EAF2FC" });
 source(s, "reports/benchmark/benchmark_summary.csv, benchmark_environment.json, spark_plan_final_after_aqe.txt.");
-notes(s, `I ran the same query on the same Parquet files in three engines, with identical results. DuckDB took ${D.bench.duckdb.toFixed(2)} seconds, Pandas ${D.bench.pandas.toFixed(2)} and Spark ${D.bench.spark.toFixed(2)}, plus ${D.bench.spark_start.toFixed(1)} seconds to start. Spark's plan prunes columns and broadcasts the small tables, but still needs three shuffles. This is local, not a cluster. At a million rows one machine is enough; Spark pays off when data outgrow it.`);
+notes(s, `Is this Big Data? By volume, honestly no: a million rows fits on one machine. So I measured it. The same query took ${D.bench.duckdb.toFixed(2)} seconds in DuckDB, ${D.bench.pandas.toFixed(2)} in Pandas and ${D.bench.spark.toFixed(2)} in Spark, plus ${D.bench.spark_start.toFixed(1)} seconds for Spark to start. Spark's plan reads only the columns it needs and broadcasts the small tables, but still shuffles data three times. Spark pays off on a cluster, when data outgrow one machine. Choosing the right tool for the size is part of the result.`);
 
 // ---------- 13 Decision ----------
 s = pres.addSlide({ masterName: "RIQ_DARK" });
@@ -315,7 +315,7 @@ s.addText("Decision, limits and next steps", { x: 0.6, y: 0.45, w: 12.1, h: 0.8,
       { x: x + 0.25, y: 1.75, w: 3.4, h: 3.05, margin: 0, isTextBox: true, valign: "top", paraSpaceAfter: 8 }); });
 s.addText("Thank you. Questions?", { x: 0.6, y: 5.35, w: 8, h: 0.6, fontFace: "Cambria", fontSize: 26, bold: true, color: HEX.white, margin: 0, isTextBox: true });
 s.addText(`Net ${D.figs.net_eur} · UK ${D.uk_share} · credit share ${D.figs.credit_share} · github.com/Manaf7775/RetailIQ-BigData-BI`, { x: 0.6, y: 6.05, w: 11.5, h: 0.4, fontSize: 14, color: HEX.mist, margin: 0, isTextBox: true });
-notes(s, `To close. The decision is practical: review the UK manual credits, the fee lines and the two bulk reversals first, because that is where most credit value sits, then assess Ireland and the Netherlands. The limits are clear: booked value is not profit, credits are not verified returns, and it is two years of one retailer. Next I would need margins, reasons for manual credits, returns data and current sales. Thank you; I'm happy to take questions.`);
+notes(s, `To bring it together. The question was where value is made and where to investigate credits. The answer: the UK drives the business, November is the peak, and half of the money given back is fees and manual corrections, so that is where to look first. You can trust these numbers because every row is accounted for, the duplicates were removed precisely, and every figure was recomputed independently, locally and in the cloud. The limits: booked value, not profit, for two years of one shop. Thank you; I'm happy to take questions.`);
 
 // ---------- Backup slides ----------
 // B1 before/after

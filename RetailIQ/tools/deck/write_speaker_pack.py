@@ -35,6 +35,12 @@ All figures come from verified build `{D['output_version']}` (independent SQL ch
 
 Target: about 10 min 30 s including the demo, hard ceiling 12 min (working assumption; follow your lecturer's current guidance if it differs). No presentation date is printed on the deck because the dates in the project files and course calendar disagree.
 
+## The point of the project in one sentence
+
+"RetailIQ turns about a million raw sales lines into a trustworthy answer for a shop manager: the UK drives the business, November is the peak, and half of the money given back is fees and manual corrections rather than product credits, so that is where to look first; and checking the data properly, including removing 22,523 duplicated rows, changed the answer."
+
+Every slide supports one of three parts: **the question and the answer** (slides 1–2), **why you can trust it** (slides 3–6 and 10), and **what it means** (slides 7–9, 11–13).
+
 ## Timing plan (estimated)
 
 | Slide | Title | Estimated time |
