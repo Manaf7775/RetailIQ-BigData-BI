@@ -41,5 +41,6 @@ Status: Verified = evidence reproduced in this run; Partial = done with a stated
 | R35 | Days 5–6: eight-part dashboard review, screenshot, stakeholder/decision/trigger paragraph | Days 5-6 checkpoint (course map) | P1 | None | Missing | Review table + paragraph | Doc review | Verified | docs/08 'Dashboard review' |
 | R36 | Day 7 ML extension only if justified (baseline, leakage, evaluation, value) | Course map Day 7 | P3 | Not included | — | Explained why not justified | Doc review | Out of scope | docs/07 last paragraph |
 | R37 | Do not publish, push, email or submit; protect customer data | Assignment prompt §1 | P0 | — | — | Nothing published; customer-level data only in private archive; synthetic IDs in test fixtures | Manifest review; grep of public tree | Verified | MANIFEST.md |
+| R38 | Cloud storage on AWS | User request, 17 Dec 2026 | P1 | None | No cloud storage layer | `cloud/`: CloudFormation S3 bucket (public access blocked, AES-256, HTTPS-only, versioning, least-privilege policy) and `s3_sync.py` (upload, manifest, hash + KPI round-trip check; no customer data by default) | 5 tests pass against a local S3 emulator; cfn-lint clean; not run on a real AWS account | Partial | cloud/README_AWS.md; reports/cloud/ |
 
-Totals: Verified 30, Partial 5, Missing 0, Blocked 1, Out of scope 1
+Totals: Verified 30, Partial 6, Missing 0, Blocked 1, Out of scope 1

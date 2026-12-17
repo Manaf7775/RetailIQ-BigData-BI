@@ -64,6 +64,10 @@ If you have the private archive, `.\restore_bronze.ps1 -From "<original handoff>
 
 `pip install -r requirements-optional.txt`, then: `python tests/browser_qa.py` (needs Chrome or Edge), `python benchmarks/benchmark_engines.py` (needs Java 17/21), `python tools/build_notebook.py`, `python tools/verify_runs.py` (two clean builds, a repeat run and failure paths, about 5 minutes).
 
+## Cloud storage (AWS S3)
+
+`cloud/README_AWS.md` creates a private, encrypted S3 bucket from `cloud/retailiq_s3_bucket.yaml` and publishes the verified Gold build with `python cloud\s3_sync.py --bucket <name> --region eu-central-1`. The script re-downloads everything and checks hashes and KPIs. Tested here against a local S3 emulator only.
+
 ## Data and privacy
 
 Customer numbers are pseudonymous identifiers: they are kept only in the private archive (`data/silver`, `data/gold/dim_customer.parquet`, `data/gold/fact_invoice_line.parquet`) and never appear on the dashboard, slides or in the public source tree. Do not publish raw or customer-level data.

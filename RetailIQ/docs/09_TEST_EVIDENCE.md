@@ -8,9 +8,10 @@ They are not evidence of a run on the student's Windows PC. Earlier logs from 16
 |---|---|---|---|
 | Baseline reproduction (original code, unchanged) | original `src/pipeline.py` in a scratch copy | profile, quality, model and metrics identical to the original results | `reports/baseline/baseline_reproduced_2026-12-17.json` |
 | Original overlap SQL on preserved Silver | `Audit/overlap.sql` | 22,523 lines, €447,663.67 (same as supplied) | `reports/baseline/overlap_sql_rerun_2026-12-17.txt` |
-| Unit and build tests | `python -m pytest -q` | 30 tests, 0 failures, 0 errors | `reports/tests/pytest_summary.json`, `pytest_junit.xml` |
+| Unit and build tests | `python -m pytest -q` | 35 tests, 0 failures, 0 errors (30 core + 5 S3 emulator tests; the S3 tests skip without boto3/moto) | `reports/tests/pytest_summary.json`, `pytest_junit.xml` |
 | Two clean builds + repeat run | `python tools/verify_runs.py` | clean builds identical: True; repeat run identical: True; output version `00c586d7649e` | `reports/tests/verify_runs.json` |
 | Failure paths | (same script) | missing Bronze → exit 2; changed Bronze → exit 2; wrong currency direction → exit 3; previous outputs unchanged: True | `reports/tests/verify_runs.json` |
+| Cloud storage (S3) | `python -m pytest tests/test_cloud_s3.py -q` (local S3 emulator, moto 5.2.7); `cfn-lint cloud/retailiq_s3_bucket.yaml` | 5 passed: round-trip KPIs equal local (net €22,045,266.66, 40,077 invoices), no customer key uploaded, refuses a public or partly public bucket, refuses Silver/Bronze without a flag, detects a tampered object; template: no lint findings. Not run against a real AWS account | `reports/cloud/s3_emulator_run.txt`, `reports/cloud/s3_verification_emulator.json` |
 | Independent SQL vs Gold | `python tools/independent_check.py` | passed: True | `reports/checks/independent_check.json` |
 | Cross-surface reconciliation | `python tools/reconcile.py` | results.json: match, gold_mart_market_month: match, dashboard_payload: match, powerbi_expected_values: match, slides_and_notes: match; superseded figures in deliverables: 0 | `reports/checks/reconciliation.json` |
 | Real-browser dashboard QA | `python tests/browser_qa.py` | 15/15 scenarios pass; console errors 0; external requests 0; horizontal overflow at 1366×768, 1920×1080, 1280×720: none | `reports/qa/browser_qa.json`, `reports/qa/screenshots/` |

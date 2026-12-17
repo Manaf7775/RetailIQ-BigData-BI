@@ -31,6 +31,7 @@ RetailIQ answers one management question for a UK online retailer: *which market
 | [`RetailIQ/tests/`](RetailIQ/tests) | Unit tests on fixtures, build-integrity tests and real-browser dashboard QA |
 | [`RetailIQ/docs/`](RetailIQ/docs) | Proposal and sources, architecture and star schema, data dictionary, KPI contract, quality report, findings, technology evaluation, decisions and risks, test evidence, AI use and limitations |
 | [`RetailIQ/reports/`](RetailIQ/reports) | Machine-readable results, reconciliation, benchmark, QA screenshots, labelled baseline evidence |
+| [`RetailIQ/cloud/`](RetailIQ/cloud) | AWS S3 storage: CloudFormation bucket template (private, encrypted, versioned, HTTPS-only) and an upload script that verifies hashes and KPIs after the round trip |
 | [`PowerBI/`](PowerBI) | Power BI build kit: Power Query (M), DAX measures, theme and expected test values (not yet validated in Power BI Desktop) |
 | [`Audit/`](Audit) | Audit report and requirement-by-requirement status matrix |
 
@@ -55,7 +56,7 @@ The build verifies the source hashes, rebuilds every layer, runs an independent 
 
 ## Verification
 
-30 automated tests pass; two clean builds and a repeat run produce identical outputs; missing or changed sources and a wrong currency direction stop the run safely; an independent DuckDB check matches every market-month to within €0.0000001; 15 real-browser dashboard checks pass. Evidence: [`RetailIQ/docs/09_TEST_EVIDENCE.md`](RetailIQ/docs/09_TEST_EVIDENCE.md). Verified on Linux (Python 3.13); the Windows script and the Power BI kit have not yet been validated.
+35 automated tests pass (5 of them upload to and read back from a local S3 emulator); two clean builds and a repeat run produce identical outputs; missing or changed sources and a wrong currency direction stop the run safely; an independent DuckDB check matches every market-month to within €0.0000001; 15 real-browser dashboard checks pass. Evidence: [`RetailIQ/docs/09_TEST_EVIDENCE.md`](RetailIQ/docs/09_TEST_EVIDENCE.md). Verified on Linux (Python 3.13); the Windows script, the Power BI kit and an upload to a real AWS account have not yet been validated.
 
 ## Data, attribution and AI use
 

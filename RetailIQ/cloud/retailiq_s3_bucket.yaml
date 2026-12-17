@@ -1,0 +1,96 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  RetailIQ data lake storage: one private S3 bucket for the medallion layers
+  (s3://<bucket>/retailiq/<build>/gold/...), encrypted, versioned, TLS-only,
+  with all public access blocked, plus a least-privilege policy for uploads.
+
+Parameters:
+  BucketName:
+    Type: String
+    Default: ""
+    Description: Globally unique bucket name (lower case). Leave empty to let AWS generate one.
+  NoncurrentVersionDays:
+    Type: Number
+    Default: 30
+    MinValue: 1
+    Description: Days to keep overwritten or deleted object versions before they expire.
+
+Conditions:
+  HasBucketName: !Not [!Equals [!Ref BucketName, ""]]
+
+Resources:
+  DataLakeBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketName: !If [HasBucketName, !Ref BucketName, !Ref AWS::NoValue]
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      LifecycleConfiguration:
+        Rules:
+          - Id: expire-old-versions-and-incomplete-uploads
+            Status: Enabled
+            NoncurrentVersionExpiration:
+              NoncurrentDays: !Ref NoncurrentVersionDays
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 7
+      Tags:
+        - Key: project
+          Value: RetailIQ
+
+  DataLakeBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref DataLakeBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: "*"
+            Action: "s3:*"
+            Resource:
+              - !GetAtt DataLakeBucket.Arn
+              - !Sub "${DataLakeBucket.Arn}/*"
+            Condition:
+              Bool:
+                aws:SecureTransport: "false"
+
+  PipelineUploadPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      Description: Lets the RetailIQ pipeline read and write its own prefix in the data lake bucket only.
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: BucketLevelChecks
+            Effect: Allow
+            Action: [s3:ListBucket, s3:GetBucketPublicAccessBlock]
+            Resource: !GetAtt DataLakeBucket.Arn
+          - Sid: ReadWriteOwnPrefix
+            Effect: Allow
+            Action: [s3:GetObject, s3:PutObject]
+            Resource: !Sub "${DataLakeBucket.Arn}/retailiq/*"
+
+Outputs:
+  BucketName:
+    Description: Pass this to cloud/s3_sync.py --bucket
+    Value: !Ref DataLakeBucket
+  BucketArn:
+    Value: !GetAtt DataLakeBucket.Arn
+  UploadPolicyArn:
+    Description: Attach this policy to the IAM user or role that runs the upload
+    Value: !Ref PipelineUploadPolicy
